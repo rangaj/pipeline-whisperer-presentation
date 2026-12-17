@@ -50,6 +50,12 @@
     .fullscreen-control { width:28px; height:28px; padding:0; border:0; border-radius:6px; background:transparent; color:#fff; font-size:17px; cursor:pointer; }
     .fullscreen-control:hover { background:#ffffff24; }
     .player-spacer { flex:1; }
+    .post-video { display:none; align-items:center; justify-content:space-between; gap:18px; margin:18px 20px 20px; padding:18px; border:1px solid var(--line); border-radius:12px; background:#142641; }
+    .post-video.is-visible { display:flex; }
+    .post-video h2 { margin:0; font-size:19px; letter-spacing:-.02em; }
+    .post-video p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .post-video-link { flex:0 0 auto; border:1px solid var(--accent); border-radius:999px; padding:9px 14px; color:#071522; background:var(--accent); font-weight:700; font-size:13px; text-decoration:none; }
+    .post-video-link:hover { filter:brightness(1.08); }
     .speed-control { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; }
     .speed-control select { background:#172943; color:#fff; border:1px solid #ffffff55; border-radius:7px; padding:5px 7px; font:700 12px inherit; cursor:pointer; }
     .section-label { margin:0 0 12px; color:var(--accent); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
@@ -62,7 +68,7 @@
     .chapter small { display:block; color:var(--muted); margin-top:2px; }
     footer { margin-top:18px; color:#71869e; font-size:12px; }
     @media (max-width:900px) { .viewer-grid{grid-template-columns:1fr}.chapter-panel{position:static;border-left:0;border-top:1px solid var(--line)}.chapter-list{max-height:285px} }
-    @media (max-width:760px) { main{width:min(100% - 20px,1320px);padding-top:20px} header{display:block}.chapter-panel{padding:16px 14px} }
+    @media (max-width:760px) { main{width:min(100% - 20px,1320px);padding-top:20px} header{display:block}.chapter-panel{padding:16px 14px}.post-video{align-items:stretch;flex-direction:column;margin:14px}.post-video-link{text-align:center} }
     @media (orientation:landscape) and (max-height:800px) { main{width:100%;max-width:none;padding:0} header{padding:16px 20px;margin-bottom:0}.viewer{border-left:0;border-right:0;border-radius:0}.viewer-grid{grid-template-columns:1fr}.chapter-panel{position:static;border-left:0;border-top:1px solid var(--line)} }
   </style>
 </head>
@@ -88,6 +94,10 @@
             </div>
           </div>
         </div>
+        <section class="post-video" id="post-video" aria-labelledby="post-video-title" aria-live="polite">
+          <div><p class="section-label">Continue exploring</p><h2 id="post-video-title">Explore the interactive presentation</h2><p>Move through the product story, access points, platform vision, and future direction.</p></div>
+          <a class="post-video-link" href="presentation/" target="_blank" rel="noopener">Open presentation ↗</a>
+        </section>
       </div>
       <aside class="chapter-panel">
         <div class="chapter-head"><p class="section-label">Jump to a chapter</p><p class="chapter-help">Choose a section, or hover over the timeline.</p></div>
@@ -102,18 +112,19 @@
       file: 'Pipeline Whisperer - Final.mp4',
       chapters: [
         [0, 'Introduction', 'The problem and the product premise.'],
-        [42, 'Alex — Salesforce workflow', 'Creating and verifying the Salesforce workflow.'],
-        [300.001, 'Sarah — manager view', 'Manager access and team visibility.'],
-        [510.503, 'Platform — overview', 'The broader platform story.'],
-        [650.503, 'Agent Studio', 'Building on existing systems and reusable actions.'],
-        [710.503, 'Conversational workflows', 'Examples of the new interaction model.'],
-        [750.503, 'Identity and permissions', 'Security, control, and authority.'],
-        [790.503, 'Less time navigating', 'The operational value and closing vision.'],
-        [830.503, 'Closing', 'Flow: a conversation is all it takes.']
+        [42, 'Voices from the Field', 'What Salesforce users need from a conversational workflow.'],
+        [74.709, 'Alex — Salesforce workflow', 'Creating and verifying the Salesforce workflow.'],
+        [332.710, 'Sarah — manager view', 'Manager access and team visibility.'],
+        [543.212, 'Platform — overview', 'The broader platform story.'],
+        [683.212, 'Agent Studio', 'Building on existing systems and reusable actions.'],
+        [743.212, 'Conversational workflows', 'Examples of the new interaction model.'],
+        [783.212, 'Identity and permissions', 'Security, control, and authority.'],
+        [822.212, 'Less time navigating', 'The operational value and closing vision.'],
+        [863.212, 'Closing', 'Flow: a conversation is all it takes.']
       ]
     }
   };
-  const player = document.querySelector('#player'), video = document.querySelector('#video'), chapters = document.querySelector('#chapters'), markers = document.querySelector('#markers'), seek = document.querySelector('#seek'), playerTimeline = document.querySelector('#player-timeline'), tooltip = document.querySelector('#timeline-tooltip'), progress = document.querySelector('#timeline-progress'), speed = document.querySelector('#speed'), centerControl = document.querySelector('#center-control'), fullscreen = document.querySelector('#fullscreen'), chapterTitle = document.querySelector('#player-chapter-title'), chapterDetail = document.querySelector('#player-chapter-detail');
+  const player = document.querySelector('#player'), video = document.querySelector('#video'), chapters = document.querySelector('#chapters'), markers = document.querySelector('#markers'), seek = document.querySelector('#seek'), playerTimeline = document.querySelector('#player-timeline'), tooltip = document.querySelector('#timeline-tooltip'), progress = document.querySelector('#timeline-progress'), speed = document.querySelector('#speed'), centerControl = document.querySelector('#center-control'), fullscreen = document.querySelector('#fullscreen'), chapterTitle = document.querySelector('#player-chapter-title'), chapterDetail = document.querySelector('#player-chapter-detail'), postVideo = document.querySelector('#post-video');
   const active = data.full;
   const fmt = value => { value = Math.max(0, Math.floor(value || 0)); const h = Math.floor(value/3600), m = Math.floor(value%3600/60), s = value%60; return h ? [h,m,s].map((n,i)=>String(n).padStart(i?2:1,'0')).join(':') : String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
   let hideTimer;
@@ -128,7 +139,7 @@
   function configureMediaSession() { if(!('mediaSession' in navigator) || !('MediaMetadata' in window)) return; navigator.mediaSession.metadata=new MediaMetadata({title:'Pipeline Whisperer — Product presentation',artist:'Pipeline Whisperer'}); const handlers={play:()=>video.play(),pause:()=>video.pause(),seekbackward:details=>{video.currentTime=Math.max(0,video.currentTime-(details.seekOffset||10));},seekforward:details=>{video.currentTime=Math.min(video.duration||Infinity,video.currentTime+(details.seekOffset||10));},previoustrack:()=>seekTo(0,false)}; Object.entries(handlers).forEach(([action,handler])=>{try{navigator.mediaSession.setActionHandler(action,handler);}catch(e){}}); }
   function load() { video.src=active.file; chapters.replaceChildren(); markers.replaceChildren(); active.chapters.forEach(([start,title,detail],i) => { const button=document.createElement('button'); button.className='chapter'; button.innerHTML='<span class="chapter-number">'+String(i+1).padStart(2,'0')+'</span><time>'+fmt(start)+'</time><span><b>'+title+'</b><small>'+detail+'</small></span>'; button.onclick=()=>seekTo(start); chapters.append(button); const marker=document.createElement('button'); marker.className='marker'; marker.type='button'; marker.dataset.start=start; marker.setAttribute('aria-label','Jump to '+title+' at '+fmt(start)); marker.onmouseenter=()=>showTooltip(start,(start/(video.duration||1))*100); marker.onfocus=()=>showTooltip(start,(start/(video.duration||1))*100); marker.onmouseleave=hideTooltip; marker.onblur=hideTooltip; marker.onclick=()=>seekTo(start,false); markers.append(marker); }); video.load(); }
   function render() { const seconds=video.currentTime||0, length=video.duration||1, index=currentChapter(seconds), playing=!video.paused; seek.max=length; seek.value=seconds; progress.style.width=((seconds/length)*100)+'%'; const buttons=[...chapters.children]; buttons.forEach((b,i)=>b.classList.toggle('active',i===index)); [...markers.children].forEach((m,i)=>m.style.left=((active.chapters[i][0]/length)*100)+'%'); chapterTitle.textContent=active.chapters[index][1]; chapterDetail.textContent=active.chapters[index][2]; centerControl.textContent=playing?'❚❚':'▶'; centerControl.setAttribute('aria-label',playing?'Pause':'Play'); player.classList.toggle('is-playing',playing); }
-  seek.oninput=()=>{video.currentTime=Number(seek.value); showControls();}; playerTimeline.onmousemove=e=>{const rect=playerTimeline.getBoundingClientRect(); const x=Math.max(0,Math.min(rect.width,e.clientX-rect.left)); showTooltip((x/rect.width)*(video.duration||1),(x/rect.width)*100); showControls();}; playerTimeline.onmouseleave=hideTooltip; player.onmousemove=showControls; player.onmouseenter=showControls; player.onmouseleave=()=>{if(!video.paused) player.classList.add('controls-hidden');}; speed.onchange=()=>{video.playbackRate=Number(speed.value); showControls();}; centerControl.onclick=togglePlayback; video.onclick=togglePlayback; fullscreen.onclick=toggleFullscreen; video.onplay=()=>{if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; render(); showControls();}; video.onpause=()=>{if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; render(); showControls();}; video.ontimeupdate=render; video.onloadedmetadata=render; document.addEventListener('visibilitychange',()=>{if(!document.hidden) render();}); document.addEventListener('fullscreenchange',()=>{const isFullscreen=document.fullscreenElement===player; document.body.classList.toggle('viewer-fullscreen',isFullscreen); fullscreen.setAttribute('aria-label',isFullscreen?'Exit fullscreen':'Enter fullscreen'); showControls();}); configureMediaSession(); load();
+  seek.oninput=()=>{video.currentTime=Number(seek.value); showControls();}; playerTimeline.onmousemove=e=>{const rect=playerTimeline.getBoundingClientRect(); const x=Math.max(0,Math.min(rect.width,e.clientX-rect.left)); showTooltip((x/rect.width)*(video.duration||1),(x/rect.width)*100); showControls();}; playerTimeline.onmouseleave=hideTooltip; player.onmousemove=showControls; player.onmouseenter=showControls; player.onmouseleave=()=>{if(!video.paused) player.classList.add('controls-hidden');}; speed.onchange=()=>{video.playbackRate=Number(speed.value); showControls();}; centerControl.onclick=togglePlayback; video.onclick=togglePlayback; fullscreen.onclick=toggleFullscreen; video.onplay=()=>{if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing'; render(); showControls();}; video.onpause=()=>{if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused'; render(); showControls();}; video.onended=()=>{postVideo.classList.add('is-visible');}; video.ontimeupdate=render; video.onloadedmetadata=render; document.addEventListener('visibilitychange',()=>{if(!document.hidden) render();}); document.addEventListener('fullscreenchange',()=>{const isFullscreen=document.fullscreenElement===player; document.body.classList.toggle('viewer-fullscreen',isFullscreen); fullscreen.setAttribute('aria-label',isFullscreen?'Exit fullscreen':'Enter fullscreen'); showControls();}); configureMediaSession(); load();
 </script>
 </body>
 </html>
