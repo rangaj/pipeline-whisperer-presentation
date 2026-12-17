@@ -725,3 +725,35 @@ body:has(.trust-scene:not([hidden])) {overflow:auto;}
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* Landscape phones and compact tablets: stack the presentation instead of
+   treating the wide viewport as a desktop two-column layout. */
+@media (orientation: landscape) and (max-height: 800px) {
+  body { overflow-y: auto; }
+  .opening {
+    height: auto;
+    min-height: 100svh;
+    padding: 18px 24px calc(88px + env(safe-area-inset-bottom));
+    overflow: clip visible;
+  }
+  .masthead { grid-template-columns: 1fr; row-gap: 12px; }
+  .masthead__right { grid-column: auto; justify-self: start; flex-wrap: wrap; }
+  .presentation-area { grid-template-columns: 1fr; height: auto; padding-block: 16px; }
+  .hero-copy, .demo { grid-column: 1; }
+  .hero-copy { width: 100%; margin-bottom: 10px; }
+  h1 { font-size: clamp(46px, 10vw, 92px); }
+  .demo { height: auto; max-height: none; }
+  .opening .presentation-footer {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    min-height: 62px;
+    padding: 8px max(12px, env(safe-area-inset-right))
+      calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    gap: 8px;
+    flex-wrap: nowrap;
+    border-top: 1px solid var(--faint);
+    background: var(--night);
+  }
+  .opening .presentation-footer .chapter-nav { width: 44px; height: 44px; flex-basis: 44px; }
+}
