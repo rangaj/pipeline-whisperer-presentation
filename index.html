@@ -12,6 +12,8 @@
     header { display:flex; justify-content:space-between; gap:24px; align-items:end; margin-bottom:22px; }
     .eyebrow { margin:0 0 8px; color:var(--accent); font-size:12px; letter-spacing:.2em; font-weight:700; }
     h1 { margin:0; font-size:clamp(28px,4vw,48px); letter-spacing:-.03em; }
+    .presentation-link { align-self:end; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:9px 13px; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .presentation-link:hover { border-color:var(--accent); background:#18304d; }
     .viewer { background:rgba(17,31,53,.88); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 20px 60px #0004; }
     .viewer-grid { display:grid; grid-template-columns:minmax(0,1fr) 310px; align-items:start; }
     .video-column { min-width:0; }
@@ -68,7 +70,7 @@
     .chapter small { display:block; color:var(--muted); margin-top:2px; }
     footer { margin-top:18px; color:#71869e; font-size:12px; }
     @media (max-width:900px) { .viewer-grid{grid-template-columns:1fr}.chapter-panel{position:static;border-left:0;border-top:1px solid var(--line)}.chapter-list{max-height:285px} }
-    @media (max-width:760px) { main{width:min(100% - 20px,1320px);padding-top:20px} header{display:block}.chapter-panel{padding:16px 14px}.post-video{align-items:stretch;flex-direction:column;margin:14px}.post-video-link{text-align:center} }
+    @media (max-width:760px) { main{width:min(100% - 20px,1320px);padding-top:20px} header{display:block}.presentation-link{display:inline-block;margin-top:16px}.chapter-panel{padding:16px 14px}.post-video{align-items:stretch;flex-direction:column;margin:14px}.post-video-link{text-align:center} }
     @media (orientation:landscape) and (max-height:800px) { main{width:100%;max-width:none;padding:0} header{padding:16px 20px;margin-bottom:0}.viewer{border-left:0;border-right:0;border-radius:0}.viewer-grid{grid-template-columns:1fr}.chapter-panel{position:static;border-left:0;border-top:1px solid var(--line)} }
   </style>
 </head>
@@ -76,6 +78,7 @@
 <main>
   <header>
     <div><p class="eyebrow">PIPELINE WHISPERER</p><h1>Product presentation</h1></div>
+    <a class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>
   </header>
   <section class="viewer">
     <div class="viewer-grid">
