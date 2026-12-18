@@ -185,16 +185,10 @@
           <div class="demo__header"><div class="demo__identity"><span class="demo__status" aria-hidden="true"></span><span class="demo__identity-label">Live demonstration</span></div><span class="demo__account">Salesforce</span></div>
           <div class="live-intro"><h2>Two perspectives.<br><em>One conversation layer.</em></h2></div>
           <div class="live-scenarios">
-            <article class="live-scenario"><div class="live-person"><span class="live-number">01</span><div><h3>Alex Morgan</h3><p>Sales representative</p></div></div><p class="live-purpose">Understand deal risks. Follow up. Update an opportunity with confirmation.</p><div class="live-actions"><span class="live-channel">ChatGPT</span></div></article>
-            <article class="live-scenario"><div class="live-person"><span class="live-number">02</span><div><h3>Sarah Chen</h3><p>Sales manager</p></div></div><p class="live-purpose">Review team pipeline. Investigate risks. See where attention is needed.</p><div class="live-actions"><span class="live-channel">Slack</span></div></article>
+            <article class="live-scenario"><div class="live-person"><span class="live-number">01</span><div><h3>Alex Morgan</h3><p>Sales representative</p></div></div><p class="live-purpose">Understand deal risks. Follow up. Update an opportunity with confirmation.</p><div class="live-actions"><span class="live-launch live-launch--disabled" data-demo-channel="chatgpt" aria-disabled="true">Open ChatGPT <span aria-hidden="true">↗</span></span></div></article>
+            <article class="live-scenario"><div class="live-person"><span class="live-number">02</span><div><h3>Sarah Chen</h3><p>Sales manager</p></div></div><p class="live-purpose">Review team pipeline. Investigate risks. See where attention is needed.</p><div class="live-actions"><span class="live-launch live-launch--disabled" data-demo-channel="slack" aria-disabled="true">Open Slack app <span aria-hidden="true">↗</span></span></div></article>
           </div>
-          <footer class="live-footer">
-            <span class="live-availability">Live demonstrations require the presenter’s local setup.</span>
-            <details class="presenter-handoff">
-              <summary>Presenter notes</summary>
-              <p>This public presentation is designed for self-guided viewing. Return to the main viewer to replay the recorded product workflow.</p>
-            </details>
-          </footer>
+          <footer class="live-footer"><span class="live-readiness" id="live-readiness" role="status" aria-live="polite">Checking demo environment…</span><a data-demo-channel="web" href="http://localhost:3200/web/" target="_blank" rel="noopener">Web fallback ↗</a><button type="button" id="demo-stop" hidden>Shut down demo</button><a id="live-manual" href="#" hidden>Use manual launch ↗</a></footer>
         </section>
       </div>
       <footer class="presentation-footer"><button class="chapter-nav" id="back-access" aria-label="Return to access mechanisms">←</button><span class="chapter-count">03 / 11</span><button class="chapter-nav" id="continue-trust" aria-label="Continue to enterprise trust">→</button></footer>
@@ -538,6 +532,20 @@
       <section><h3>Production requirements</h3><p>Credential management, privacy, retention, auditability, prompt-injection resistance, administrative controls, observability, reliability and governance.</p></section>
       <p class="trust-note">Management identity is unverified. ChatGPT logout-driven termination and session expiry remain open. No production readiness or certification claim.</p>
     </dialog>
+    <dialog id="demo-stop-dialog" class="trust-dialog" aria-labelledby="demo-stop-title"><h2 id="demo-stop-title">Shut down demo environment?</h2><p>Demo services and active voice conversations will stop. The presentation remains available.</p><form method="dialog" class="demo-confirm-actions"><button value="cancel" autofocus>Cancel</button><button value="stop">Shut down</button></form></dialog>
+    <button id="operations-menu-trigger" class="operations-trigger" type="button" aria-haspopup="dialog" aria-controls="operations-dialog"><span class="operations-trigger__dot" aria-hidden="true"></span><span>Operations</span></button>
+    <dialog id="operations-dialog" class="operations-dialog" aria-labelledby="operations-title">
+      <div class="trust-dialog-head"><h2 id="operations-title">Pipeline Whisperer operations</h2><button id="operations-close" type="button" aria-label="Close operations menu">×</button></div>
+      <p class="operations-lede">The presentation remains the single entry point for demonstrations, implementation and recovery.</p>
+      <section class="operations-group"><h3>Presentation</h3><div class="operations-actions"><button type="button" data-op="presentation">Return to presentation</button><span id="ops-current-chapter" class="operations-status">Opening</span></div></section>
+      <section class="operations-group"><h3>Desktop demo</h3><p id="ops-desktop-status" class="operations-status" role="status" aria-live="polite">Checking readiness…</p><div class="operations-actions"><button type="button" data-op="desktop-open">Open demo controls</button><button type="button" data-op="desktop-start">Start</button><button type="button" data-op="desktop-stop">Stop</button></div></section>
+      <section class="operations-group"><h3>Mobile demo</h3><p id="ops-mobile-status" class="operations-status" role="status" aria-live="polite">Checking hotspot…</p><p class="operations-url"><span>Mobile URL</span><a id="ops-mobile-url" href="https://172.20.10.3:3443/web/" target="_blank" rel="noopener">https://172.20.10.3:3443/web/</a></p><div class="operations-actions"><button type="button" data-op="mobile-hotspot">Validate hotspot</button><button type="button" data-op="mobile-start">Start</button><button type="button" data-op="mobile-stop">Stop</button></div></section>
+      <section class="operations-group"><h3>Hack Day implementation</h3><p class="operations-note">Use the existing Starting Point conversation and canonical Platform workspace.</p><div class="operations-actions"><button type="button" data-op="open-chatgpt">Open ChatGPT Starting Point</button><button type="button" data-op="open-codex">Open Platform in Codex</button></div></section>
+      <section class="operations-group"><h3>Maintenance &amp; recovery</h3><div class="operations-actions"><button type="button" data-op="open-demohq">Open Demo HQ</button><button type="button" data-op="open-maintenance">Open diagnostics</button><button type="button" data-op="open-recovery">Open recovery</button></div></section>
+      <p id="ops-error" class="operations-error" role="alert" hidden></p>
+    </dialog>
+    <script src="demo-orchestration.js"></script>
     <script src="app.js"></script>
+    <script src="operations.js"></script>
   </body>
 </html>
