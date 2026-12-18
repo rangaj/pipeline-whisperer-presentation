@@ -78,7 +78,7 @@
 <main>
   <header>
     <div><p class="eyebrow">PIPELINE WHISPERER</p><h1>Product presentation</h1></div>
-    <div class="header-actions">      <a id="presentation-link" class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a id="quick-demo-link" class="presentation-link" href="?video=SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>    </div>
+    <div class="header-actions">      <a id="presentation-link" class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a id="quick-demo-link" class="presentation-link" href="?video=SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>      <a id="return-main-link" class="presentation-link" href="?v=responsive-clean" hidden>← Main viewer</a>    </div>
   </header>
   <section class="viewer">
     <div class="viewer-grid">
@@ -133,6 +133,8 @@
   const presentationLink = document.querySelector('#presentation-link');
   const postPresentationLink = document.querySelector('#post-presentation-link');
   const quickDemoLink = document.querySelector('#quick-demo-link');
+  const returnMainLink = document.querySelector('#return-main-link');
+  returnMainLink.hidden = !demoVideo;
   function updateNavigationState() {
     const state = window.pipelineWhispererViewState;
     const setDisabled = (link, disabled) => {
