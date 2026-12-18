@@ -13,7 +13,7 @@
     .eyebrow { margin:0 0 8px; color:var(--accent); font-size:12px; letter-spacing:.2em; font-weight:700; }
     h1 { margin:0; font-size:clamp(28px,4vw,48px); letter-spacing:-.03em; }
     .presentation-link { align-self:end; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:9px 13px; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
-    .presentation-link:hover { border-color:var(--accent); background:#18304d; }    .header-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
+    .presentation-link:hover { border-color:var(--accent); background:#18304d; }    .presentation-link[aria-disabled="true"] { opacity:.5; cursor:default; pointer-events:none; background:transparent; }    .header-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
     .viewer { background:rgba(17,31,53,.88); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 20px 60px #0004; }
     .viewer-grid { display:grid; grid-template-columns:minmax(0,1fr) 310px; align-items:start; }
     .video-column { min-width:0; }
@@ -57,7 +57,7 @@
     .post-video h2 { margin:0; font-size:19px; letter-spacing:-.02em; }
     .post-video p { margin:4px 0 0; color:var(--muted); font-size:13px; }
     .post-video-link { flex:0 0 auto; border:1px solid var(--accent); border-radius:999px; padding:9px 14px; color:#071522; background:var(--accent); font-weight:700; font-size:13px; text-decoration:none; }
-    .post-video-link:hover { filter:brightness(1.08); }
+    .post-video-link:hover { filter:brightness(1.08); }    .post-video-link[aria-disabled="true"] { opacity:.5; cursor:default; pointer-events:none; filter:none; }
     .speed-control { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; }
     .speed-control select { background:#172943; color:#fff; border:1px solid #ffffff55; border-radius:7px; padding:5px 7px; font:700 12px inherit; cursor:pointer; }
     .section-label { margin:0 0 12px; color:var(--accent); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
@@ -78,7 +78,7 @@
 <main>
   <header>
     <div><p class="eyebrow">PIPELINE WHISPERER</p><h1>Product presentation</h1></div>
-    <div class="header-actions">      <a class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a class="presentation-link" href="?video=SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>    </div>
+    <div class="header-actions">      <a id="presentation-link" class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a id="quick-demo-link" class="presentation-link" href="?video=SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>    </div>
   </header>
   <section class="viewer">
     <div class="viewer-grid">
@@ -99,7 +99,7 @@
         </div>
         <section class="post-video" id="post-video" aria-labelledby="post-video-title" aria-live="polite">
           <div><p class="section-label">Continue exploring</p><h2 id="post-video-title">Explore the interactive presentation</h2><p>Move through the product story, access points, platform vision, and future direction.</p></div>
-          <a class="post-video-link" href="presentation/" target="_blank" rel="noopener">Open presentation ↗</a>
+          <a id="post-presentation-link" class="post-video-link" href="presentation/" target="_blank" rel="noopener">Open presentation ↗</a>
         </section>
       </div>
       <aside class="chapter-panel">
@@ -109,6 +109,7 @@
     </div>
   </section>
 </main>
+<script src="presentation/view-state.js"></script>
 <script>
   const data = {
     full: {
@@ -129,6 +130,22 @@
   };
   const player = document.querySelector('#player'), video = document.querySelector('#video'), chapters = document.querySelector('#chapters'), markers = document.querySelector('#markers'), seek = document.querySelector('#seek'), playerTimeline = document.querySelector('#player-timeline'), tooltip = document.querySelector('#timeline-tooltip'), progress = document.querySelector('#timeline-progress'), speed = document.querySelector('#speed'), centerControl = document.querySelector('#center-control'), fullscreen = document.querySelector('#fullscreen'), chapterTitle = document.querySelector('#player-chapter-title'), chapterDetail = document.querySelector('#player-chapter-detail'), postVideo = document.querySelector('#post-video');
   const demoVideo = new URLSearchParams(location.search).get('video');  const active = demoVideo ? { file: demoVideo, chapters: [[0, 'Alex — Salesforce workflow', 'Alex Salesforce workflow.'], [258, 'Sarah — manager view', 'Sarah manager view.']] } : data.full;  if(demoVideo) { document.title='Pipeline Whisperer — Quick Demo'; document.querySelector('h1').textContent='Quick Demo'; }
+  const presentationLink = document.querySelector('#presentation-link');
+  const postPresentationLink = document.querySelector('#post-presentation-link');
+  const quickDemoLink = document.querySelector('#quick-demo-link');
+  function updateNavigationState() {
+    const state = window.pipelineWhispererViewState;
+    const setDisabled = (link, disabled) => {
+      link.setAttribute('aria-disabled', String(disabled));
+      if (disabled) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    };
+    setDisabled(presentationLink, state?.isOpen('presentation') || false);
+    setDisabled(postPresentationLink, state?.isOpen('presentation') || false);
+    setDisabled(quickDemoLink, state?.isOpen('quick-demo') || false);
+  }
+  updateNavigationState();
+  window.addEventListener('pipeline-whisperer-view-change', updateNavigationState);
   const fmt = value => { value = Math.max(0, Math.floor(value || 0)); const h = Math.floor(value/3600), m = Math.floor(value%3600/60), s = value%60; return h ? [h,m,s].map((n,i)=>String(n).padStart(i?2:1,'0')).join(':') : String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
   let hideTimer;
   function currentChapter(seconds) { let index=0; active.chapters.forEach(([start],i)=>{if(seconds>=start)index=i;}); return index; }
