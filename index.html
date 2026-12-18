@@ -13,7 +13,7 @@
     .eyebrow { margin:0 0 8px; color:var(--accent); font-size:12px; letter-spacing:.2em; font-weight:700; }
     h1 { margin:0; font-size:clamp(28px,4vw,48px); letter-spacing:-.03em; }
     .presentation-link { align-self:end; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:9px 13px; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
-    .presentation-link:hover { border-color:var(--accent); background:#18304d; }
+    .presentation-link:hover { border-color:var(--accent); background:#18304d; }    .header-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
     .viewer { background:rgba(17,31,53,.88); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 20px 60px #0004; }
     .viewer-grid { display:grid; grid-template-columns:minmax(0,1fr) 310px; align-items:start; }
     .video-column { min-width:0; }
@@ -78,7 +78,7 @@
 <main>
   <header>
     <div><p class="eyebrow">PIPELINE WHISPERER</p><h1>Product presentation</h1></div>
-    <a class="presentation-link" href="SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>
+    <div class="header-actions">      <a class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a class="presentation-link" href="?video=SFDC%20integration.mp4" target="_blank" rel="noopener">Quick Demo ↗</a>    </div>
   </header>
   <section class="viewer">
     <div class="viewer-grid">
@@ -128,7 +128,7 @@
     }
   };
   const player = document.querySelector('#player'), video = document.querySelector('#video'), chapters = document.querySelector('#chapters'), markers = document.querySelector('#markers'), seek = document.querySelector('#seek'), playerTimeline = document.querySelector('#player-timeline'), tooltip = document.querySelector('#timeline-tooltip'), progress = document.querySelector('#timeline-progress'), speed = document.querySelector('#speed'), centerControl = document.querySelector('#center-control'), fullscreen = document.querySelector('#fullscreen'), chapterTitle = document.querySelector('#player-chapter-title'), chapterDetail = document.querySelector('#player-chapter-detail'), postVideo = document.querySelector('#post-video');
-  const active = data.full;
+  const demoVideo = new URLSearchParams(location.search).get('video');  const active = demoVideo ? { file: demoVideo, chapters: [[0, 'Quick Demo', 'SFDC integration demo.']] } : data.full;  if(demoVideo) { document.title='Pipeline Whisperer — Quick Demo'; document.querySelector('h1').textContent='Quick Demo'; }
   const fmt = value => { value = Math.max(0, Math.floor(value || 0)); const h = Math.floor(value/3600), m = Math.floor(value%3600/60), s = value%60; return h ? [h,m,s].map((n,i)=>String(n).padStart(i?2:1,'0')).join(':') : String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
   let hideTimer;
   function currentChapter(seconds) { let index=0; active.chapters.forEach(([start],i)=>{if(seconds>=start)index=i;}); return index; }
