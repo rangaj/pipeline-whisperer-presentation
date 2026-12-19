@@ -2,7 +2,7 @@
   const registryKey = 'pipeline-whisperer:open-views';
   const tabId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const params = new URLSearchParams(location.search);
-  const currentView = /\/presentation\/?$/.test(location.pathname)
+  const currentView = /\/(?:presentation|presentation-local)\/?$/.test(location.pathname)
     ? 'presentation'
     : params.get('video')
       ? 'quick-demo'
