@@ -147,8 +147,11 @@
     };
     setDisabled(presentationLink, state?.isOpen('presentation') || false);
     setDisabled(postPresentationLink, state?.isOpen('presentation') || false);
-    setDisabled(quickDemoLink, state?.isOpen('quick-demo') || false);
+    setDisabled(quickDemoLink, Boolean(demoVideo) || state?.isOpen('quick-demo') || false);
   }
+  [presentationLink, postPresentationLink, quickDemoLink].forEach(link => link.addEventListener('click', event => {
+    if (link.getAttribute('aria-disabled') === 'true') event.preventDefault();
+  }));
   updateNavigationState();
   window.addEventListener('pipeline-whisperer-view-change', updateNavigationState);
   const fmt = value => { value = Math.max(0, Math.floor(value || 0)); const h = Math.floor(value/3600), m = Math.floor(value%3600/60), s = value%60; return h ? [h,m,s].map((n,i)=>String(n).padStart(i?2:1,'0')).join(':') : String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); };
