@@ -78,7 +78,7 @@
 <main>
   <header>
     <div><p class="eyebrow">PIPELINE WHISPERER</p><h1>Product presentation</h1></div>
-    <div class="header-actions">      <a id="presentation-link" class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a id="quick-demo-link" class="presentation-link" href="quick-demo/" target="_blank" rel="noopener">Salesforce Sales Interaction ↗</a>      <a id="return-main-link" class="presentation-link" href="presentation/" target="_top" hidden>← Main viewer</a>    </div>
+    <div class="header-actions">      <a id="presentation-link" class="presentation-link" href="presentation/" target="_blank" rel="noopener">Explore interactive presentation ↗</a>      <a id="quick-demo-link" class="presentation-link" href="quick-demo/" target="_blank" rel="noopener">Recorded Salesforce Interaction ↗</a>      <a id="return-main-link" class="presentation-link" href="presentation/" target="_top" hidden>← Main viewer</a>    </div>
   </header>
   <section class="viewer">
     <div class="viewer-grid">
@@ -137,7 +137,7 @@
   const active = demoKind === 'quick-demo'
     ? { file: demoVideo, chapters: [[0, 'Alex — Salesforce workflow', 'Alex Salesforce workflow.'], [258, 'Sarah — manager view', 'Sarah manager view.']] }
     : data.full;
-  if(demoKind) { document.title = demoKind === 'quick-demo' ? 'Pipeline Whisperer — Salesforce Sales Interaction' : 'Pipeline Whisperer — Full Product Story'; document.querySelector('h1').textContent = demoKind === 'quick-demo' ? 'Salesforce Sales Interaction' : 'Full Product Story'; }
+  if(demoKind) { document.title = demoKind === 'quick-demo' ? 'Pipeline Whisperer — Recorded Salesforce Interaction' : 'Pipeline Whisperer — Recorded Product Story'; document.querySelector('h1').textContent = demoKind === 'quick-demo' ? 'Recorded Salesforce Interaction' : 'Recorded Product Story'; document.querySelector('.eyebrow').textContent = 'RECORDED VIDEO DEMO'; }
   const presentationLink = document.querySelector('#presentation-link');
   const postPresentationLink = document.querySelector('#post-presentation-link');
   const quickDemoLink = document.querySelector('#quick-demo-link');
