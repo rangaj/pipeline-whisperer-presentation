@@ -4,7 +4,7 @@
   const params = new URLSearchParams(location.search);
   const currentView = /\/presentation\/?$/.test(location.pathname)
     ? 'presentation'
-    : params.get('video')
+    : params.get('video') === 'SFDC integration.mp4'
       ? 'quick-demo'
       : 'full-demo';
   const ttl = 10000;

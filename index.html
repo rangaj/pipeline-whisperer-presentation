@@ -111,7 +111,7 @@
 </main>
 <script src="presentation/view-state.js"></script>
 <script>
-  if (new URLSearchParams(location.search).get('v') === 'responsive-clean' && !new URLSearchParams(location.search).has('video')) {
+  if (!new URLSearchParams(location.search).has('video')) {
     location.replace('presentation/');
   }
   const data = {
@@ -132,7 +132,12 @@
     }
   };
   const player = document.querySelector('#player'), video = document.querySelector('#video'), chapters = document.querySelector('#chapters'), markers = document.querySelector('#markers'), seek = document.querySelector('#seek'), playerTimeline = document.querySelector('#player-timeline'), tooltip = document.querySelector('#timeline-tooltip'), progress = document.querySelector('#timeline-progress'), speed = document.querySelector('#speed'), centerControl = document.querySelector('#center-control'), fullscreen = document.querySelector('#fullscreen'), chapterTitle = document.querySelector('#player-chapter-title'), chapterDetail = document.querySelector('#player-chapter-detail'), postVideo = document.querySelector('#post-video');
-  const demoVideo = new URLSearchParams(location.search).get('video');  const active = demoVideo ? { file: demoVideo, chapters: [[0, 'Alex — Salesforce workflow', 'Alex Salesforce workflow.'], [258, 'Sarah — manager view', 'Sarah manager view.']] } : data.full;  if(demoVideo) { document.title='Pipeline Whisperer — Quick Demo'; document.querySelector('h1').textContent='Quick Demo'; }
+  const demoVideo = new URLSearchParams(location.search).get('video');
+  const demoKind = demoVideo === 'SFDC integration.mp4' ? 'quick-demo' : demoVideo ? 'full-demo' : null;
+  const active = demoKind === 'quick-demo'
+    ? { file: demoVideo, chapters: [[0, 'Alex — Salesforce workflow', 'Alex Salesforce workflow.'], [258, 'Sarah — manager view', 'Sarah manager view.']] }
+    : data.full;
+  if(demoKind) { document.title = demoKind === 'quick-demo' ? 'Pipeline Whisperer — Quick Demo' : 'Pipeline Whisperer — Full Demo'; document.querySelector('h1').textContent = demoKind === 'quick-demo' ? 'Quick Demo' : 'Full Demo'; }
   const presentationLink = document.querySelector('#presentation-link');
   const postPresentationLink = document.querySelector('#post-presentation-link');
   const quickDemoLink = document.querySelector('#quick-demo-link');
@@ -147,7 +152,7 @@
     };
     setDisabled(presentationLink, state?.isOpen('presentation') || false);
     setDisabled(postPresentationLink, state?.isOpen('presentation') || false);
-    setDisabled(quickDemoLink, Boolean(demoVideo) || state?.isOpen('quick-demo') || false);
+    setDisabled(quickDemoLink, demoKind === 'quick-demo' || state?.isOpen('quick-demo') || false);
   }
   [presentationLink, postPresentationLink, quickDemoLink].forEach(link => link.addEventListener('click', event => {
     if (link.getAttribute('aria-disabled') === 'true') event.preventDefault();
