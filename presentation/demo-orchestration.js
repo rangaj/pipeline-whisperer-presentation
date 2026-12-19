@@ -31,8 +31,10 @@
     status.hidden = true;
     stopButton.hidden = true;
     manual.hidden = false;
+    manual.href = 'http://localhost:3200/web/';
+    manual.target = '_blank';
+    manual.rel = 'noopener';
     manual.textContent = 'Use manual launch ↗';
-    manual.addEventListener('click', event => event.preventDefault());
     return;
   }
 
