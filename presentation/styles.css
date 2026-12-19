@@ -292,6 +292,7 @@ body:has(.live-scene:not([hidden])) { overflow:auto; }
 .live-secondary,.live-footer a { text-decoration:underline; text-underline-offset:3px; }
 .live-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid var(--faint); padding-top:14px; color:var(--muted); font-size:11px; }
 @media(max-width:760px) { .live-panel.demo { margin-top:24px; } }
+@media(max-width:760px) { .live-panel #live-manual { display:none !important; } }
 
 /* Chapter 03 only: compact desktop composition; intrinsic fallback on small screens. */
 @media (min-width: 761px) {
