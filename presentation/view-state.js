@@ -6,7 +6,7 @@
     ? 'presentation'
     : params.get('video')
       ? 'quick-demo'
-      : null;
+      : 'full-demo';
   const ttl = 10000;
 
   function read() {

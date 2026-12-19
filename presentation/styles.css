@@ -40,6 +40,7 @@ button:disabled { cursor: default; opacity: .32; }
 .demo-links { display: inline-flex; align-items: center; gap: 6px; }
 .demo-links a { color: rgba(37,33,43,.68); border: 1px solid rgba(100,90,120,.22); border-radius: 999px; padding: 7px 10px; text-decoration: none; white-space: nowrap; transition: color 180ms ease, background 180ms ease, border-color 180ms ease; }
 .demo-links a:hover, .demo-links a:focus-visible { color: var(--paper); border-color: rgba(128,102,217,.45); background: rgba(128,102,217,.08); }
+.demo-links a[aria-disabled="true"] { opacity: .5; cursor: default; pointer-events: none; }
 .meta-separator { color: var(--violet); }
 .agora-lockup { display: inline-flex; align-items: center; gap: 9px; color: var(--paper); font-family: var(--sans); font-size: 12px; letter-spacing: -.01em; }
 .agora-lockup img { width: 56px; height: 26px; object-fit: contain; object-position: center; }
