@@ -19,6 +19,23 @@
   const names = {chatgpt:'ChatGPT',slack:'Slack',web:'Web fallback'};
   let snapshot = null, selected = null, busy = false, unavailable = false, manualMode = false;
   let pending = false, timer = null, generation = 0;
+
+  // GitHub Pages has no demo-control API. Keep the hosted presentation quiet and
+  // leave only the manual-launch note; the local presentation retains its live links.
+  if (!['localhost','127.0.0.1'].includes(location.hostname)) {
+    for (const shortcut of shortcuts) shortcut.remove();
+    for (const link of links) {
+      link.closest('.live-actions')?.remove();
+      link.remove();
+    }
+    status.hidden = true;
+    stopButton.hidden = true;
+    manual.hidden = false;
+    manual.textContent = 'Use manual launch ↗';
+    manual.addEventListener('click', event => event.preventDefault());
+    return;
+  }
+
   async function request(path, options={}) {
     const response = await fetch('/api/demo/'+path,{cache:'no-store',...options,signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error('API unavailable');
