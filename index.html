@@ -137,7 +137,7 @@
   const postPresentationLink = document.querySelector('#post-presentation-link');
   const quickDemoLink = document.querySelector('#quick-demo-link');
   const returnMainLink = document.querySelector('#return-main-link');
-  returnMainLink.hidden = !demoVideo;
+  returnMainLink.hidden = false;
   function updateNavigationState() {
     const state = window.pipelineWhispererViewState;
     const setDisabled = (link, disabled) => {
