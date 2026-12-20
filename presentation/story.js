@@ -1,22 +1,3 @@
-const panels=[...document.querySelectorAll(".stage-panel")];
-const steps=[...document.querySelectorAll(".rail-step")];
-const label=document.querySelector("[data-stage-label]");
-const count=document.querySelector("[data-stage-count]");
-let active=0;
-const labels=["Configure","Govern","Converse","Act"];
-function show(index){
-  active=(index+panels.length)%panels.length;
-  panels.forEach((panel,i)=>panel.classList.toggle("is-visible",i===active));
-  steps.forEach((step,i)=>{const on=i===active;step.classList.toggle("is-active",on);step.setAttribute("aria-selected",String(on));});
-  label.textContent=labels[active];
-  count.textContent=String(active+1).padStart(2,"0")+" / 04";
-}
-steps.forEach((step,i)=>step.addEventListener("click",()=>show(i)));
-document.querySelector("[data-play]").addEventListener("click",()=>show(active+1));
-document.querySelector("[data-prev]").addEventListener("click",()=>show(active-1));
-document.querySelector("[data-next]").addEventListener("click",()=>show(active+1));
-document.addEventListener("keydown",event=>{
-  if(event.key==="ArrowLeft"){event.preventDefault();show(active-1);}
-  if(event.key==="ArrowRight"){event.preventDefault();show(active+1);}
-});
-show(0);
+const scenes=[...document.querySelectorAll(".scene")];const count=document.querySelector("[data-scene-count]");let index=0;
+function show(next,write=true){index=(next+scenes.length)%scenes.length;scenes.forEach((scene,i)=>scene.classList.toggle("is-active",i===index));count.textContent=String(index+1).padStart(2,"0");if(write)history.replaceState(null,"","#"+String(index+1).padStart(2,"0"));}
+document.querySelector("[data-prev]").addEventListener("click",()=>show(index-1));document.querySelector("[data-next]").addEventListener("click",()=>show(index+1));document.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowUp"].includes(e.key)){e.preventDefault();show(index-1)}if(["ArrowRight","ArrowDown"," "].includes(e.key)){e.preventDefault();show(index+1)}});const requested=parseInt(location.hash.slice(1),10);show(Number.isInteger(requested)&&requested>0&&requested<=scenes.length?requested-1:0,false);window.addEventListener("hashchange",()=>{const n=parseInt(location.hash.slice(1),10);if(Number.isInteger(n)&&n>0&&n<=scenes.length)show(n-1,false)});
