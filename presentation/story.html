@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pipeline Whisperer — a configurable conversational layer for enterprise systems." />
+  <title>Pipeline Whisperer — Platform story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="story.css" />
+</head>
+<body>
+  <main class="story-shell">
+    <header class="story-header">
+      <a class="brand" href="./" aria-label="Return to Pipeline Whisperer">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span>Pipeline Whisperer</span>
+      </a>
+      <div class="header-context">
+        <span>Agora Hack Day 2026</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="agora"><img src="assets/brands/agora-logo-official.png" alt="Agora" /> Conversational AI</span>
+      </div>
+    </header>
+
+    <section class="story-scene is-active" data-scene="01" aria-labelledby="scene-title">
+      <div class="scene-copy">
+        <p class="eyebrow">The platform story</p>
+        <h1 id="scene-title">Make enterprise systems <em>conversational.</em></h1>
+        <p class="lead">A configurable Agora layer that makes systems such as Salesforce easier to use through natural voice, while keeping permissions and confirmation in the flow.</p>
+        <div class="actions">
+          <a class="button button--primary" href="../quick-demo/" target="_blank" rel="noopener">Watch the 90-second demo</a>
+          <button class="button button--quiet" type="button" data-play>Explore the pattern <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="small-note">Salesforce is the first implementation. The broader platform pattern is the direction.</p>
+      </div>
+
+      <div class="story-stage" aria-live="polite">
+        <div class="stage-top">
+          <span class="stage-status"><i aria-hidden="true"></i> Platform pattern</span>
+          <span class="stage-label" data-stage-label>Configure</span>
+        </div>
+        <div class="stage-rail" role="tablist" aria-label="Platform pattern steps">
+          <button class="rail-step is-active" type="button" data-step="0" role="tab" aria-selected="true">Configure</button>
+          <button class="rail-step" type="button" data-step="1" role="tab" aria-selected="false">Govern</button>
+          <button class="rail-step" type="button" data-step="2" role="tab" aria-selected="false">Converse</button>
+          <button class="rail-step" type="button" data-step="3" role="tab" aria-selected="false">Act</button>
+        </div>
+        <div class="stage-content">
+          <article class="stage-panel is-visible" data-panel="0">
+            <p class="panel-kicker">Agora Studio-style configuration</p>
+            <h2>Choose the system.<br /><em>Shape the connection.</em></h2>
+            <div class="connector-grid">
+              <div class="connector connector--selected"><span class="connector-icon">SF</span><strong>Salesforce</strong><small>First implementation</small></div>
+              <div class="connector"><span class="connector-icon">HR</span><strong>HR</strong><small>Possible</small></div>
+              <div class="connector"><span class="connector-icon">IT</span><strong>IT</strong><small>Possible</small></div>
+            </div>
+            <div class="config-line"><span>Business functions</span><strong>12 role-aware functions</strong></div>
+          </article>
+          <article class="stage-panel" data-panel="1">
+            <p class="panel-kicker">Enterprise safeguards</p>
+            <h2>Make access simple.<br /><em>Keep control explicit.</em></h2>
+            <div class="govern-list"><div><span>01</span><strong>Identity</strong><small>Authenticated user session</small></div><div><span>02</span><strong>Permissions</strong><small>Existing access controls apply</small></div><div><span>03</span><strong>Confirmation</strong><small>Writes require your approval</small></div></div>
+          </article>
+          <article class="stage-panel" data-panel="2">
+            <p class="panel-kicker">Natural voice interaction</p>
+            <h2>Ask in the moment.<br /><em>Use your own words.</em></h2>
+            <div class="conversation"><div class="conversation-line conversation-line--user"><span>You</span><p>Which deals need my attention this week?</p></div><div class="conversation-line"><span>Agora</span><p>Two deals have gone quiet. Want me to log a follow-up?</p></div></div>
+          </article>
+          <article class="stage-panel" data-panel="3">
+            <p class="panel-kicker">Governed action</p>
+            <h2>Salesforce remains<br /><em>the system of record.</em></h2>
+            <div class="action-card"><div><span class="action-label">Proposed update</span><strong>Log follow-up activity</strong><small>Opportunity · Acme renewal</small></div><button type="button">Confirm before change</button></div>
+          </article>
+        </div>
+        <div class="stage-foot"><span>Configure → Govern → Converse → Act</span><span data-stage-count>01 / 04</span></div>
+      </div>
+    </section>
+
+    <nav class="story-nav" aria-label="Story navigation">
+      <button type="button" data-prev aria-label="Previous scene">←</button>
+      <span><b data-scene-count>01</b> / 07</span>
+      <button type="button" data-next aria-label="Next scene">→</button>
+    </nav>
+  </main>
+  <script src="story.js"></script>
+</body>
+</html>
