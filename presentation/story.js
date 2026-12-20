@@ -3,6 +3,7 @@
   const pages = [...document.querySelectorAll('#book > .page')];
   const status = document.querySelector('#page-status');
   const select = document.querySelector('#page-select');
+  const closingFlow = document.querySelector('#closing-flow');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const portrait = innerWidth < 700;
   const ratio = 0.84;
@@ -24,6 +25,7 @@
     status.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(pages.length).padStart(2, '0');
     select.value = String(index);
     sessionStorage.setItem('pw-story-page', String(index));
+    closingFlow.classList.toggle('is-visible', index === 8);
   }
   pageFlip.on('flip', update);
   update(Number.isInteger(saved) && saved >= 0 && saved < pages.length ? saved : 0);
