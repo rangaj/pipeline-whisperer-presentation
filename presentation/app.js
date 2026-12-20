@@ -2,72 +2,66 @@ const categories = {
   crm: {
     label: "CRM",
     status: "CRM · first implementation",
-    products: [
-      { id: "salesforce", name: "Salesforce", mark: "SF", available: true, status: "First implementation", logo: "salesforce" },
-      { id: "hubspot", name: "HubSpot", mark: "HS", status: "Illustrative · coming soon" },
-      { id: "dynamics", name: "Microsoft Dynamics 365 Sales", mark: "365", status: "Illustrative · coming soon" },
-      { id: "zoho", name: "Zoho CRM", mark: "Z", status: "Illustrative · coming soon" }
-    ]
+    question: "Which of my deals are at risk this quarter?",
+    title: "Three opportunities<br /><em>are at risk.</em>",
+    eyebrow: "Illustrative CRM response",
+    rows: [["Northstar renewal", "Close date moved"], ["Harbor expansion", "No activity in 18 days"], ["Solace platform", "Stage unchanged"]],
+    followup: "“Tell me what changed.”",
+    crm: true
   },
   hr: {
     label: "HR",
-    status: "HR · illustrative · coming soon",
-    products: [
-      { id: "workday", name: "Workday HCM", mark: "W", status: "Illustrative · coming soon" },
-      { id: "successfactors", name: "SAP SuccessFactors", mark: "SAP", status: "Illustrative · coming soon" },
-      { id: "bamboohr", name: "BambooHR", mark: "b", status: "Illustrative · coming soon" },
-      { id: "ukg", name: "UKG Pro", mark: "UKG", status: "Illustrative · coming soon" }
-    ]
+    status: "HR · illustrative future possibility",
+    question: "How much annual leave do I have left?",
+    title: "You have 11 days<br /><em>remaining.</em>",
+    eyebrow: "Illustrative HR response",
+    rows: [["Annual leave", "11 days remaining"], ["Pending request", "None"], ["Next reset", "January 1"]],
+    followup: "“Show me the best days to take off.”"
   },
   it: {
     label: "IT",
-    status: "IT · illustrative · coming soon",
-    products: [
-      { id: "servicenow", name: "ServiceNow ITSM", mark: "SN", status: "Illustrative · coming soon" },
-      { id: "jira", name: "Jira Service Management", mark: "JSM", status: "Illustrative · coming soon" },
-      { id: "freshservice", name: "Freshservice", mark: "F", status: "Illustrative · coming soon" },
-      { id: "bmc", name: "BMC Helix ITSM", mark: "BMC", status: "Illustrative · coming soon" }
-    ]
+    status: "IT · illustrative future possibility",
+    question: "What is the status of my support ticket?",
+    title: "Your ticket is<br /><em>in progress.</em>",
+    eyebrow: "Illustrative IT response",
+    rows: [["Ticket 4821", "In progress"], ["Owner", "Workplace systems"], ["Last update", "Today, 09:42"]],
+    followup: "“What is blocking the fix?”"
   },
   finance: {
     label: "Finance",
-    status: "Finance · illustrative · coming soon",
-    products: [
-      { id: "netsuite", name: "NetSuite", mark: "NS", status: "Illustrative · coming soon" },
-      { id: "quickbooks", name: "QuickBooks Online", mark: "QB", status: "Illustrative · coming soon" },
-      { id: "xero", name: "Xero", mark: "X", status: "Illustrative · coming soon" },
-      { id: "sage", name: "Sage Intacct", mark: "Sage", status: "Illustrative · coming soon" }
-    ]
+    status: "Finance · illustrative future possibility",
+    question: "Which invoices are overdue?",
+    title: "Four invoices<br /><em>need attention.</em>",
+    eyebrow: "Illustrative Finance response",
+    rows: [["Northstar / 1042", "21 days overdue"], ["Solace / 1037", "14 days overdue"], ["Total outstanding", "$48,200"]],
+    followup: "“Which one is the oldest?”"
   },
   operations: {
     label: "Operations",
-    status: "Operations · illustrative · coming soon",
-    products: [
-      { id: "s4hana", name: "SAP S/4HANA Cloud", mark: "SAP", status: "Illustrative · coming soon" },
-      { id: "oracle-scm", name: "Oracle Fusion Cloud SCM", mark: "O", status: "Illustrative · coming soon" },
-      { id: "infor", name: "Infor CloudSuite", mark: "Infor", status: "Illustrative · coming soon" },
-      { id: "odoo", name: "Odoo", mark: "odoo", status: "Illustrative · coming soon" }
-    ]
+    status: "Operations · illustrative future possibility",
+    question: "Which shipments are running behind schedule?",
+    title: "Two shipments<br /><em>are delayed.</em>",
+    eyebrow: "Illustrative Operations response",
+    rows: [["Shipment 204", "2 days behind"], ["Shipment 219", "Awaiting carrier"], ["Next checkpoint", "Tomorrow"]],
+    followup: "“Who needs to know?”"
   },
   legal: {
     label: "Legal",
-    status: "Legal · illustrative · coming soon",
-    products: [
-      { id: "ironclad", name: "Ironclad", mark: "I", status: "Illustrative · coming soon" },
-      { id: "imanage", name: "iManage Work", mark: "iM", status: "Illustrative · coming soon" },
-      { id: "clio", name: "Clio Manage", mark: "C", status: "Illustrative · coming soon" },
-      { id: "docusign", name: "Docusign CLM", mark: "dS", status: "Illustrative · coming soon" }
-    ]
+    status: "Legal · illustrative future possibility",
+    question: "Which contracts are awaiting approval?",
+    title: "Three contracts<br /><em>await approval.</em>",
+    eyebrow: "Illustrative Legal response",
+    rows: [["Northstar MSA", "Legal review"], ["Harbor DPA", "Owner assigned"], ["Solace renewal", "Awaiting signature"]],
+    followup: "“What is the next action?”"
   },
   payroll: {
     label: "Payroll",
-    status: "Payroll · illustrative · coming soon",
-    products: [
-      { id: "adp", name: "ADP Workforce Now", mark: "ADP", status: "Illustrative · coming soon" },
-      { id: "rippling", name: "Rippling Payroll", mark: "R", status: "Illustrative · coming soon" },
-      { id: "gusto", name: "Gusto", mark: "G", status: "Illustrative · coming soon" },
-      { id: "deel", name: "Deel Payroll", mark: "Deel", status: "Illustrative · coming soon" }
-    ]
+    status: "Payroll · illustrative future possibility",
+    question: "Has my reimbursement been processed?",
+    title: "Your reimbursement<br /><em>is processing.</em>",
+    eyebrow: "Illustrative Payroll response",
+    rows: [["Travel reimbursement", "Processing"], ["Submitted", "May 18"], ["Expected", "Next pay cycle"]],
+    followup: "“What is still needed?”"
   }
 };
 
@@ -77,15 +71,17 @@ const categoryButtons = [...document.querySelectorAll(".category")];
 const heroCategory = document.querySelector("#hero-category");
 const heroCategoryLine = heroCategory.parentElement;
 const categoryStatus = document.querySelector("#category-status");
+const question = document.querySelector("#question");
+const responseTitle = document.querySelector("#response-title");
+const responseList = document.querySelector("#response-list");
+const crmBrand = document.querySelector("#crm-brand");
+const followupPrompt = document.querySelector("#followup-prompt");
 const progressLabel = document.querySelector("#progress-label");
 const progressBar = document.querySelector("#progress-bar");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const play = document.querySelector("#play");
 const crmButton = document.querySelector("#crm");
-const connectorCatalogue = document.querySelector("#connector-catalogue");
-const connectorProductTabs = document.querySelector("#connector-product-tabs");
-const connectorDetailPanel = document.querySelector("#connector-detail-panel");
 const openingScene = document.querySelector("#opening");
 const accessScene = document.querySelector("#access");
 const closingScene = document.querySelector("#closing");
@@ -100,65 +96,27 @@ const liveScene = document.querySelector("#live");
 const continueAccess = document.querySelector("#continue-access");
 let currentStep = 0;
 let currentCategory = "crm";
-let currentProduct = "salesforce";
 let timer;
 let activeChapter = "opening";
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-function connectorLogo(product) {
-  return product.logo === "salesforce"
-    ? `<span class="connector-logo connector-logo--salesforce"><img src="assets/brands/salesforce-horizontal-rgb-official.svg" alt="" /></span>`
-    : `<span class="connector-logo connector-logo--${product.id}" aria-hidden="true">${product.mark}</span>`;
-}
-
-function connectorProductCard(product, { tab = false } = {}) {
-  const selected = product.id === currentProduct && currentCategory === "crm";
-  const state = product.available ? product.status : "Illustrative · coming soon";
-  const selectionAttrs = tab ? `role="tab" aria-selected="${selected}"` : `aria-pressed="${selected}"`;
-  return `<button class="connector-product${selected ? " is-selected" : ""}" type="button" data-product="${product.id}" ${selectionAttrs} aria-disabled="${String(!product.available)}" aria-label="${product.name} — ${state}">${connectorLogo(product)}<span class="connector-product__copy"><strong>${product.name}</strong><small>${state}</small></span>${selected ? '<span class="connector-product__check" aria-hidden="true">✓</span>' : ""}</button>`;
-}
-
-function renderConnectorDetail() {
-  const data = categories[currentCategory];
-  const product = data.products.find((item) => item.id === currentProduct) || data.products[0];
-  if (!product.available) {
-    connectorDetailPanel.innerHTML = `<div class="connector-unavailable">${connectorLogo(product)}<div><p class="connector-panel-kicker">Illustrative connector</p><h3>${product.name}</h3><p>This product is shown as a Studio integration possibility. It is not built, connected, or available for authentication from this presentation.</p></div><span class="connector-coming-soon">Coming soon</span></div>`;
-    return;
-  }
-  const localAction = document.querySelector("#local-salesforce-action")?.innerHTML
-    || (["localhost", "127.0.0.1"].includes(location.hostname)
-      ? `<a class="connector-live-link" href="${location.protocol}//localhost:3200/enterprise/" target="_blank" rel="noopener noreferrer">Open live Salesforce configuration <span aria-hidden="true">↗</span></a>`
-      : '<span class="connector-local-note">Live configuration opens from the local presentation only.</span>');
-  connectorDetailPanel.innerHTML = `<div class="connector-config-card">
-    <div class="connector-config-card__head"><div class="connector-config-identity">${connectorLogo(product)}<div><p class="connector-panel-kicker">Selected connector</p><h3>${product.name}</h3><small>First implementation · local working page</small></div></div><div class="connector-config-card__head-actions"><span class="connector-selected-badge">Selected</span>${localAction}</div></div>
-    <div class="connector-config-grid"><div><span>Connection surface</span><strong>Agent Studio</strong></div><div><span>System of record</span><strong>Salesforce CRM</strong></div><div><span>Auth boundary</span><strong>Enterprise session</strong></div><div><span>Write safety</span><strong>Confirm before changes</strong></div></div>
-    <p class="connector-capability-summary"><span>Capabilities</span> Pipeline intelligence · Record updates · Activity logging · Permission-aware</p>
-    <p class="connector-safeguard">Illustrative preview · existing permissions stay authoritative. No connection or OAuth flow runs here.</p>
-  </div>`;
-}
-
-function renderConnectorProducts() {
-  const products = categories[currentCategory].products;
-  connectorCatalogue.innerHTML = products.map((product) => connectorProductCard(product)).join("");
-  connectorProductTabs.innerHTML = products.map((product) => connectorProductCard(product, { tab: true })).join("");
-  renderConnectorDetail();
-}
 
 function renderCategory(key) {
   const data = categories[key];
   currentCategory = key;
-  if (!data.products.some((product) => product.id === currentProduct)) currentProduct = data.products[0].id;
   heroCategory.textContent = `${data.label}.`;
   heroCategoryLine.classList.toggle("is-long", data.label.length > 7);
   categoryStatus.textContent = data.status;
-  crmButton.textContent = "CRM";
-  crmButton.setAttribute("aria-label", "Return to CRM connector preview");
+  question.textContent = `“${data.question}”`;
+  responseTitle.innerHTML = data.title;
+  followupPrompt.innerHTML = `${data.followup} <span>⌁</span>`;
+  crmBrand.hidden = !data.crm;
+  crmButton.textContent = data.label;
+  crmButton.setAttribute("aria-label", `Restart ${data.label} conversation`);
+  responseList.innerHTML = data.rows.map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join("");
   categoryButtons.forEach((button) => {
     const active = button.dataset.category === key;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  renderConnectorProducts();
 }
 
 function showStep(index) {
@@ -166,7 +124,6 @@ function showStep(index) {
   steps.forEach((step, i) => {
     const isActive = i === currentStep;
     step.classList.toggle("is-active", isActive);
-    step.setAttribute("aria-hidden", String(!isActive));
     // Keep only the current state in normal flow so dynamic content cannot
     // occupy the footer's reserved region or collide with another state.
     step.hidden = !isActive;
@@ -184,15 +141,20 @@ function stopPlayback() {
 }
 
 function advance() {
-  showStep((currentStep + 1) % steps.length);
+  if (currentStep < steps.length - 1) return showStep(currentStep + 1);
+  const nextCategory = categoryOrder[(categoryOrder.indexOf(currentCategory) + 1) % categoryOrder.length];
+  renderCategory(nextCategory);
+  showStep(0);
 }
 
 function retreat() {
-  showStep((currentStep - 1 + steps.length) % steps.length);
+  if (currentStep > 0) return showStep(currentStep - 1);
+  const previousCategory = categoryOrder[(categoryOrder.indexOf(currentCategory) - 1 + categoryOrder.length) % categoryOrder.length];
+  renderCategory(previousCategory);
+  showStep(steps.length - 1);
 }
 
 function playSequence() {
-  if (reducedMotion.matches) return;
   if (timer) {
     stopPlayback();
     return;
@@ -204,32 +166,12 @@ function playSequence() {
 categoryButtons.forEach((button) => button.addEventListener("click", () => {
   stopPlayback();
   renderCategory(button.dataset.category);
-  showStep(button.dataset.category === "crm" ? 1 : 0);
+  showStep(0);
 }));
-function selectConnectorProduct(productId) {
-  const product = categories[currentCategory].products.find((item) => item.id === productId);
-  if (!product || !product.available) return;
-  currentProduct = productId;
-  renderConnectorProducts();
-  showStep(1);
-}
-connectorCatalogue.addEventListener("click", (event) => {
-  const product = event.target.closest("[data-product]");
-  if (product) selectConnectorProduct(product.dataset.product);
-});
-connectorProductTabs.addEventListener("click", (event) => {
-  const product = event.target.closest("[data-product]");
-  if (product) selectConnectorProduct(product.dataset.product);
-});
 previous.addEventListener("click", retreat);
 next.addEventListener("click", advance);
-crmButton.addEventListener("click", () => { stopPlayback(); currentProduct = "salesforce"; renderCategory("crm"); showStep(1); });
+crmButton.addEventListener("click", () => { stopPlayback(); renderCategory(currentCategory); showStep(0); });
 play.addEventListener("click", playSequence);
-if (reducedMotion.matches) {
-  play.disabled = true;
-  play.textContent = "Sequence paused";
-  play.setAttribute("aria-label", "Automatic animation paused because reduced motion is enabled");
-}
 document.addEventListener("keydown", (event) => {
   const target = event.target;
   if (target instanceof HTMLElement && (target.closest("button, a, input, textarea, select") || target.isContentEditable)) return;
@@ -245,7 +187,7 @@ document.addEventListener("keydown", (event) => {
   if (activeChapter === "architecture") { if (["Enter","ArrowDown","ArrowRight","PageDown"].includes(event.key)) { event.preventDefault(); showValue(); return; } if (["Escape","ArrowUp","ArrowLeft"].includes(event.key)) { event.preventDefault(); showTrust(); } return; }
   if (activeChapter === "trust") {
     if (["Enter","ArrowDown","ArrowRight","PageDown"].includes(event.key)) { event.preventDefault(); showArchitecture(); return; }
-    if (["Escape", "ArrowUp", "ArrowLeft"].includes(event.key)) { event.preventDefault(); showLive(); }
+    if (["Escape", "ArrowUp", "ArrowLeft"].includes(event.key)) { event.preventDefault(); showAccess(); }
     return;
   }
   if (activeChapter === "live") {
@@ -254,7 +196,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
   if (activeChapter === "access") {
-    if (["Enter", "ArrowDown"].includes(event.key)) { event.preventDefault(); showLive(); return; }
+    if (["Enter", "ArrowDown"].includes(event.key)) { event.preventDefault(); showTrust(); return; }
     if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); accessAdvance(); }
     if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); accessRetreat(); }
     if (["Escape", "ArrowUp"].includes(event.key)) { event.preventDefault(); showOpening(); }
@@ -263,14 +205,13 @@ document.addEventListener("keydown", (event) => {
   if (["Enter", "ArrowDown"].includes(event.key)) { event.preventDefault(); showAccess(); return; }
   if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); advance(); }
   if (["ArrowLeft", "PageUp"].includes(event.key)) { event.preventDefault(); retreat(); }
-  if (event.key.toLowerCase() === "c") { stopPlayback(); currentProduct = "salesforce"; renderCategory("crm"); showStep(1); }
+  if (event.key.toLowerCase() === "c") { stopPlayback(); renderCategory("crm"); showStep(0); }
 });
 
 const requestedCategory = new URLSearchParams(window.location.search).get("category");
-const requestedStepParam = new URLSearchParams(window.location.search).get("step");
-const requestedStep = requestedStepParam === null ? null : Number(requestedStepParam);
+const requestedStep = Number(new URLSearchParams(window.location.search).get("step"));
 renderCategory(categories[requestedCategory] ? requestedCategory : "crm");
-showStep(Number.isInteger(requestedStep) && requestedStep >= 0 && requestedStep < steps.length ? requestedStep : 1);
+showStep(Number.isInteger(requestedStep) ? requestedStep : 0);
 
 const accessItems = [
   { key: "slack", label: "Slack", top: "Slack · workspace", headline: "/crm", detail: "Launch an external Agora voice window from Slack.", type: "slack" },
@@ -345,14 +286,15 @@ accessButtons.forEach((button, index) => button.addEventListener("click", () => 
 accessPrevious.addEventListener("click", accessRetreat);
 accessNext.addEventListener("click", accessAdvance);
 continueAccess.addEventListener("click", () => showAccess());
-function showLive(updateUrl = true) {
+function showLive(updateUrl = true) { showTrust(updateUrl); return; }
+function showLiveDisabled(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; beyondScene.hidden = true; valueScene.hidden = true; architectureScene.hidden = true; trustScene.hidden = true; activeChapter = "live"; openingScene.hidden = true; accessScene.hidden = true; liveScene.hidden = false;
   document.dispatchEvent(new Event("demo-chapter-enter"));
   if (updateUrl && location.hash !== "#03") history.replaceState(null, "", "#03");
 }
 document.querySelector("#back-opening").addEventListener("click", () => showOpening());
-document.querySelector("#continue-live").addEventListener("click", () => showLive());
+document.querySelector("#continue-access-trust").addEventListener("click", () => showTrust());
 document.querySelector("#back-access").addEventListener("click", () => showAccess());
 function showTrust(updateUrl = true) {
   closingScene.hidden = true;
@@ -360,7 +302,7 @@ function showTrust(updateUrl = true) {
   if (updateUrl && location.hash !== "#04") history.replaceState(null, "", "#04");
 }
 document.querySelector("#continue-trust").addEventListener("click", () => showTrust());
-document.querySelector("#back-live").addEventListener("click", () => showLive());
+document.querySelector("#back-access").addEventListener("click", () => showAccess());
 const trustDialog = document.querySelector("#trust-dialog");
 document.querySelector("#trust-details").addEventListener("click", () => trustDialog.showModal());
 document.querySelector("#trust-close").addEventListener("click", () => trustDialog.close());
@@ -491,8 +433,7 @@ function showClosing(updateUrl = true) {
 function jumpToStart() {
   closingTimers.forEach(clearTimeout); closingTimers = [];
   stopPlayback();
-  currentProduct = "salesforce";
-  renderCategory(categoryOrder[0]); showStep(1);
+  renderCategory(categoryOrder[0]); showStep(0);
   showOpening();
 }
 document.querySelector("#jump-start").addEventListener("click", jumpToStart);
@@ -508,7 +449,7 @@ function syncChapter() {
   if (location.hash === "#06") { showValue(false); return; }
   if (location.hash === "#05") { showArchitecture(false); return; }
   if (location.hash === "#04") { showTrust(false); return; }
-  if (location.hash === "#03") { showLive(false); return; }
+  if (location.hash === "#03") { showTrust(false); return; }
   if (window.location.hash === "#02") showAccess(false);
   else showOpening(false);
 }
