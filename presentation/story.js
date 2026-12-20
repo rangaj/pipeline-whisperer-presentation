@@ -7,7 +7,7 @@
   const portrait = innerWidth < 700;
   const ratio = 0.84;
   const pageWidthLimit = portrait ? innerWidth - 24 : (innerWidth - 90) / 2;
-  const pageHeightLimit = innerHeight - (portrait ? 118 : 112);
+  const pageHeightLimit = innerHeight - (portrait ? 158 : 178);
   const pageWidth = Math.max(250, Math.min(pageWidthLimit, pageHeightLimit * ratio));
   const pageHeight = pageWidth / ratio;
   pages.forEach((page, index) => {
