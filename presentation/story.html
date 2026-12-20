@@ -1,77 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Pipeline Whisperer — a configurable conversational layer for enterprise systems." />
-  <title>Pipeline Whisperer — Flow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="story.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pipeline Whisperer — from a first conversational integration to Flow.">
+<title>Pipeline Whisperer — Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
-<main class="story-shell">
-  <header class="story-header">
-    <a class="brand" href="#01" aria-label="Pipeline Whisperer beginning"><span class="brand-mark">≈</span><span>Pipeline Whisperer</span></a>
-    <div class="header-context"><span>Agora Hack Day 2026</span><b>·</b><span class="agora"><img src="assets/brands/agora-logo-official.png" alt="Agora" /> Conversational AI</span></div>
-  </header>
-
-  <div class="scenes">
-    <section class="scene is-active" data-scene="01">
-      <div class="scene-copy">
-        <p class="eyebrow">Pipeline Whisperer · Agora Hack Day 2026</p>
-        <h1>Make enterprise systems <em>flow.</em></h1>
-        <p class="lead">A configurable conversational layer that makes systems such as Salesforce easier to use through natural voice, while keeping permissions and confirmation in the flow.</p>
-        <div class="actions"><a class="button button--primary" href="../quick-demo/" target="_blank" rel="noopener">Watch the 90-second demo</a><a class="button button--outline" href="../full-demo/" target="_blank" rel="noopener">Full product story</a></div>
-        <p class="note">Salesforce is the first implementation. The broader pattern is the direction.</p>
-      </div>
-      <div class="assembly-board assembly-board--hero">
-        <div class="board-caption"><span class="live-dot"></span><span>Assemble the conversational layer</span><span class="board-meta">01 / 07</span></div>
-        <div class="hero-assembly">
-          <div class="kit-piece kit-piece--voice"><span class="piece-icon">◌</span><strong>Voice</strong><small>Ask naturally</small></div>
-          <div class="assembly-link">+</div>
-          <div class="kit-piece kit-piece--functions"><span class="piece-icon">ƒ</span><strong>Functions</strong><small>Understand intent</small></div>
-          <div class="assembly-link">+</div>
-          <div class="kit-piece kit-piece--connector"><span class="piece-icon">SF</span><strong>Salesforce</strong><small>First implementation</small></div>
-        </div>
-        <div class="board-footer"><span>One governed conversational experience</span><span class="board-arrow">→</span></div>
-      </div>
-    </section>
-
-    <section class="scene" data-scene="02">
-      <div class="scene-copy"><p class="eyebrow">The friction</p><h2>The information is there.<br /><em>The journey is cumbersome.</em></h2><p class="lead">Open the system. Find the account. Click through the tabs. Remember to update the record after the conversation.</p></div>
-      <div class="assembly-board board--friction"><div class="board-caption"><span>Before the conversation</span><span class="board-meta">02 / 07</span></div><div class="friction-path"><div class="friction-step"><b>01</b><strong>Open Salesforce</strong><small>Leave the moment</small></div><i>→</i><div class="friction-step"><b>02</b><strong>Find the account</strong><small>Navigate the record</small></div><i>→</i><div class="friction-step"><b>03</b><strong>Click through tabs</strong><small>Search for one fact</small></div></div><div class="board-footer"><span>One question should not require a journey</span></div></div>
-    </section>
-
-    <section class="scene" data-scene="03">
-      <div class="scene-copy"><p class="eyebrow">The configuration pattern</p><h2>Build the layer.<br /><em>Piece by piece.</em></h2><p class="lead">A reusable integration pattern brings voice, business functions, connectors and safeguards together in a Studio-style configuration experience.</p></div>
-      <div class="assembly-board board--build"><div class="board-caption"><span>Agora Studio-style configuration</span><span class="board-meta">03 / 07</span></div><div class="build-stack"><div class="build-row"><span class="row-label">Input</span><div class="kit-piece kit-piece--small kit-piece--voice"><b>Voice</b><small>ARES listens</small></div></div><div class="build-row"><span class="row-label">Intelligence</span><div class="kit-piece kit-piece--small kit-piece--functions"><b>Business functions</b><small>GPT-4.1 Mini</small></div></div><div class="build-row"><span class="row-label">System</span><div class="kit-piece kit-piece--small kit-piece--connector"><b>Salesforce</b><small>Connector · first implementation</small></div></div></div><div class="board-footer"><span>Configured once as a governed pattern</span></div></div>
-    </section>
-
-    <section class="scene" data-scene="04">
-      <div class="scene-copy"><p class="eyebrow">Governance</p><h2>Make access simple.<br /><em>Keep control explicit.</em></h2><p class="lead">The conversational layer makes the system easier to reach. It does not bypass identity, permissions or confirmation.</p></div>
-      <div class="assembly-board board--guard"><div class="board-caption"><span>Safeguards are part of the build</span><span class="board-meta">04 / 07</span></div><div class="guard-stack"><div><span class="guard-number">01</span><strong>Identity</strong><small>Authenticated user session</small></div><div><span class="guard-number">02</span><strong>Permissions</strong><small>Existing access controls apply</small></div><div><span class="guard-number">03</span><strong>Confirmation</strong><small>Writes need your approval</small></div></div><div class="board-footer"><span>Salesforce remains the system of record</span></div></div>
-    </section>
-
-    <section class="scene" data-scene="05">
-      <div class="scene-copy"><p class="eyebrow">The experience</p><h2>Ask in the moment.<br /><em>Use your own words.</em></h2><p class="lead">The user does not need to learn a new command language or remember where a fact lives.</p></div>
-      <div class="assembly-board board--conversation"><div class="board-caption"><span>Conversation preview · illustrative</span><span class="board-meta">05 / 07</span></div><div class="conversation"><div class="message message--user"><span>You</span><p>Which deals need my attention this week?</p></div><div class="message"><span>Agora</span><p>Two deals have gone quiet. Want me to log a follow-up?</p></div><div class="message message--action"><span>Control</span><p>Proposed action ready. Confirm before change.</p></div></div><div class="board-footer"><span>Voice in · governed action out</span></div></div>
-    </section>
-
-    <section class="scene" data-scene="06">
-      <div class="scene-copy"><p class="eyebrow">The platform direction</p><h2>One pattern.<br /><em>Many systems.</em></h2><p class="lead">Salesforce is the first implementation. The same configurable approach can extend to other enterprise systems and channels.</p></div>
-      <div class="assembly-board board--systems"><div class="board-caption"><span>Possible extensions</span><span class="board-meta">06 / 07</span></div><div class="system-grid"><div class="system system--real"><b>Salesforce</b><small>First implementation</small></div><div class="system"><b>HR</b><small>Possible</small></div><div class="system"><b>IT</b><small>Possible</small></div><div class="system"><b>Finance</b><small>Possible</small></div><div class="system"><b>Operations</b><small>Possible</small></div><div class="system"><b>Legal</b><small>Possible</small></div></div><div class="board-footer"><span>Illustrative. Only Salesforce is a real target today.</span></div></div>
-    </section>
-
-    <section class="scene scene--closing" data-scene="07">
-      <div class="scene-copy"><p class="eyebrow">The idea</p><h2><span class="morph morph--from">Pipeline Whisperer</span><span class="morph morph--to">Flow</span></h2><p class="lead">A first conversational integration becomes a reusable way for enterprises to move through the systems they already depend on.</p><p class="note">Agora Conversational AI · Proposed platform direction</p></div>
-      <div class="assembly-board board--flow"><div class="board-caption"><span>From assembled pieces to a connected experience</span><span class="board-meta">07 / 07</span></div><div class="flow-assembly"><span>Voice</span><i>→</i><span>Function</span><i>→</i><span>Permission</span><i>→</i><span>System</span><i>→</i><strong>Flow</strong></div><div class="board-footer"><span>Build the layer. Govern every action. Let work flow.</span></div></div>
-    </section>
-  </div>
-
-  <nav class="story-nav" aria-label="Story navigation"><button type="button" data-prev aria-label="Previous scene">←</button><span><b data-scene-count>01</b> / 07</span><button type="button" data-next aria-label="Next scene">→</button></nav>
-</main>
-<script src="story.js"></script>
-</body>
-</html>
+<main class="book">
+<header class="book-header"><a class="brand" href="#01"><span class="brand-mark">≈</span><span>Pipeline Whisperer</span></a><div class="header-meta"><span>Agora Hack Day 2026</span><b>·</b><span class="agora"><img src="assets/brands/agora-logo-official.png" alt="Agora"> Conversational AI</span></div></header>
+<section class="book-stage" aria-live="polite">
+<article class="page page--cover is-current" data-page="01"><div class="page-copy"><p class="eyebrow">A platform story</p><h1>Make enterprise systems <em>flow.</em></h1><p class="lead">A configurable conversational layer that makes systems such as Salesforce easier to use through natural voice, while keeping permissions and confirmation in the flow.</p><div class="actions"><button class="button button--primary" data-demo="short">Watch the 90-second demo</button><button class="button button--outline" data-demo="full">Full product story</button></div><p class="note">Pipeline Whisperer is the first implementation. Flow is the direction.</p></div><div class="page-object page-object--cover"><div class="object-label">The conversational kit</div><div class="object-pieces"><span class="piece piece--cyan">Voice</span><i>+</i><span class="piece piece--purple">Functions</span><i>+</i><span class="piece piece--green">Salesforce</span></div><div class="object-caption">Assemble the layer. Govern every action.</div></div></article>
+<article class="page" data-page="02"><div class="page-copy"><p class="eyebrow">The problem</p><h2>The information is there.<br><em>The journey is cumbersome.</em></h2><p class="lead">Enterprise systems are powerful, but a simple question can still require opening the application, finding the account and moving through several screens.</p></div><div class="page-object page-object--friction"><div class="object-label">Before the conversation</div><div class="friction-row"><div><b>01</b><strong>Open the system</strong><small>Leave the moment</small></div><span>→</span><div><b>02</b><strong>Find the record</strong><small>Navigate the account</small></div><span>→</span><div><b>03</b><strong>Click through tabs</strong><small>Search for one fact</small></div></div><div class="object-caption">One question should not require a journey.</div></div></article>
+<article class="page" data-page="03"><div class="page-copy"><p class="eyebrow">The build</p><h2>Build the layer.<br><em>Piece by piece.</em></h2><p class="lead">Voice, business functions, connectors and safeguards come together in a reusable Studio-style configuration pattern.</p></div><div class="page-object page-object--build"><div class="object-label">Agora Studio-style configuration</div><div class="build-pieces"><div><small>Input</small><span class="piece piece--cyan">Voice · ARES</span></div><div><small>Intelligence</small><span class="piece piece--purple">Business functions</span></div><div><small>System</small><span class="piece piece--green">Salesforce · first implementation</span></div></div><div class="object-caption">A configurable pattern, not a one-off workflow.</div></div></article>
+<article class="page" data-page="04"><div class="page-copy"><p class="eyebrow">The guardrails</p><h2>Make access simple.<br><em>Keep control explicit.</em></h2><p class="lead">The conversational layer makes the system easier to reach. It does not bypass identity, permissions or confirmation.</p></div><div class="page-object page-object--guard"><div class="object-label">Safeguards are part of the build</div><div class="guard-list"><div><b>01</b><strong>Identity</strong><small>Authenticated user session</small></div><div><b>02</b><strong>Permissions</strong><small>Existing access controls apply</small></div><div><b>03</b><strong>Confirmation</strong><small>Writes need your approval</small></div></div><div class="object-caption">Salesforce remains the system of record.</div></div></article>
+<article class="page" data-page="05"><div class="page-copy"><p class="eyebrow">The conversation</p><h2>Ask in the moment.<br><em>Use your own words.</em></h2><p class="lead">The user does not need to learn a new command language or remember where a fact lives.</p></div><div class="page-object page-object--conversation"><div class="object-label">Recorded interaction · illustrative</div><div class="message message--user"><span>You</span><p>Which deals need my attention this week?</p></div><div class="message"><span>Agora</span><p>Two deals have gone quiet. Want me to log a follow-up?</p></div><div class="message message--action"><span>Control</span><p>Proposed action ready. Confirm before change.</p></div><div class="object-caption">Voice in · governed action out.</div></div></article>
+<article class="page" data-page="06"><div class="page-copy"><p class="eyebrow">The direction</p><h2>One pattern.<br><em>Many systems.</em></h2><p class="lead">Salesforce is the first implementation. The same configurable approach can extend to other enterprise systems and channels.</p></div><div class="page-object page-object--systems"><div class="object-label">Possible extensions</div><div class="systems-grid"><span class="system system--real">Salesforce<small>First implementation</small></span><span class="system">HR<small>Possible</small></span><span class="system">IT<small>Possible</small></span><span class="system">Finance<small>Possible</small></span><span class="system">Operations<small>Possible</small></span><span class="system">Legal<small>Possible</small></span></div><div class="object-caption">Illustrative. Only Salesforce is a real target today.</div></div></article>
+<article class="page page--ending" data-page="07"><div class="page-copy"><p class="eyebrow">The idea</p><h2><span class="from">Pipeline Whisperer</span><span class="to">Flow</span></h2><p class="lead">A first conversational integration becomes a reusable way for enterprises to move through the systems they already depend on.</p><p class="note">Agora Conversational AI · Proposed platform direction</p></div><div class="page-object page-object--flow"><div class="object-label">From assembled pieces to a connected experience</div><div class="flow-line"><span>Voice</span><i>→</i><span>Function</span><i>→</i><span>Permission</span><i>→</i><span>System</span><i>→</i><strong>Flow</strong></div><div class="object-caption">Build the layer. Govern every action. Let work flow.</div></div></article>
+</section>
+<footer class="book-footer"><div class="resource-links"><a href="./#05">Architecture</a><a href="./#04">Safeguards</a><a href="./#09">Configuration preview</a></div><div class="book-controls"><button data-prev aria-label="Previous page">←</button><span><b data-count>01</b> / 07</span><button data-next aria-label="Next page">→</button></div><button class="demo-chip" data-demo="short"><span></span> Watch demo</button></footer>
+<dialog class="demo-dialog" data-dialog><div class="tv"><div class="tv-top"><span>Pipeline Whisperer</span><button data-close aria-label="Close demo">×</button></div><div class="tv-screen"><div class="screen-kicker">Recorded interaction · captions on</div><div class="screen-line screen-line--user">Which deals need my attention this week?</div><div class="screen-line">Two deals have gone quiet. Want me to log a follow-up?</div><div class="screen-status"><i></i> Illustrative transcript</div></div><div class="tv-bottom"><span>90-second recorded demo</span><a href="../quick-demo/" target="_blank" rel="noopener">Open demo ↗</a></div></div></dialog>
+</main><script src="story.js"></script>
+</body></html>
