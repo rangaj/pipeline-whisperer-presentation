@@ -52,54 +52,33 @@
           <button class="category" type="button" data-category="payroll">Payroll</button>
         </div>
 
-        <div class="demo__stage" aria-live="polite">
-          <article class="step is-active" data-step="0">
-            <div class="listen-orb"><span class="listen-orb__core">≈</span><span class="listen-orb__ring listen-orb__ring--one"></span><span class="listen-orb__ring listen-orb__ring--two"></span></div>
-            <p class="step__eyebrow">Ready when you are</p>
-            <h2>Say what you need to know.</h2>
-            <p class="step__detail">A natural question, in your own words.</p>
+        <div class="demo__stage connector-stage" aria-live="polite">
+          <article class="step connector-step connector-step--catalogue is-active" data-step="0" aria-labelledby="connector-catalogue-title">
+            <div class="connector-state-head"><div><p class="step__eyebrow">Studio integrations</p><h2 id="connector-catalogue-title">Choose a system<br /><em>to configure.</em></h2></div><span class="connector-state-badge">Collapsed catalogue</span></div>
+            <p class="connector-detail">Salesforce is the first implementation. The remaining products are illustrative possibilities.</p>
+            <div class="connector-catalogue" id="connector-catalogue" role="list" aria-label="CRM connector catalogue"></div>
           </article>
 
-          <article class="step" data-step="1">
-            <div class="voice-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="step__eyebrow">You ask</p>
-            <h2 class="spoken" id="question">“Which of my deals are at risk this quarter?”</h2>
-            <p class="step__detail">The conversation carries the intent.</p>
-          </article>
-
-          <article class="step" data-step="2">
-            <div class="agora-mark-large"><img src="assets/brands/agora-logo-official.png" width="500" height="235" alt="Agora" /></div>
-            <p class="step__eyebrow">Agora Conversational AI</p>
-            <h2>Understands the ask.</h2>
-            <div class="processing-line"><span></span><span></span><span></span><span></span></div>
-            <p class="step__detail">Voice in. Intent understood. Enterprise rules intact.</p>
-          </article>
-
-          <article class="step step--response" data-step="3">
-            <div class="response-heading"><span class="response-avatar">≈</span><span class="product-wordmark">Pipeline Whisperer</span><span class="response-heading__agora">Agora voice</span><div class="crm-brand" id="crm-brand"><img src="assets/brands/salesforce-horizontal-rgb-official.svg" width="809" height="144" alt="Salesforce" /></div></div>
-            <h2 id="response-title">Three opportunities<br /><em>are at risk.</em></h2>
-            <div class="response-list" id="response-list"></div>
-          </article>
-
-          <article class="step step--followup" data-step="4">
-            <p class="step__eyebrow">The conversation can continue</p>
-            <h2>Ask a follow-up<br /><em>in the same voice.</em></h2>
-            <p class="step__detail" id="followup-detail">Ask a follow-up. The same conversation, the next useful answer.</p>
-            <div class="followup-prompt" id="followup-prompt">“Tell me what changed.” <span>⌁</span></div>
+          <article class="step connector-step connector-step--expanded" data-step="1" aria-labelledby="connector-config-title">
+            <div class="connector-state-head"><div><p class="step__eyebrow">Studio integrations · Salesforce</p><h2 id="connector-config-title">Shape the connection<br /><em>before it goes live.</em></h2></div><span class="connector-state-badge">Configuration preview</span></div>
+            <div class="connector-product-tabs" id="connector-product-tabs" role="tablist" aria-label="CRM products"></div>
+            <div class="connector-detail-panel" id="connector-detail-panel"></div>
           </article>
         </div>
 
         <footer class="demo__footer">
-          <div class="demo__progress" aria-label="Conversation sequence progress"><span id="progress-label">01</span><span class="progress-rule"><i id="progress-bar"></i></span><span>05</span></div>
+          <div class="demo__progress" aria-label="Connector preview sequence progress"><span id="progress-label">01</span><span class="progress-rule"><i id="progress-bar"></i></span><span>02</span></div>
           <div class="demo__controls">
             <button id="play" type="button">Play sequence</button>
-            <button id="previous" type="button" aria-label="Previous conversation state">←</button>
-            <button id="next" type="button" aria-label="Next conversation state">→</button>
-            <button id="crm" type="button" aria-label="Return to CRM demonstration">CRM</button>
+            <button id="previous" type="button" aria-label="Previous connector preview state">←</button>
+            <button id="next" type="button" aria-label="Next connector preview state">→</button>
+            <button id="crm" type="button" aria-label="Return to CRM connector preview">CRM</button>
           </div>
         </footer>
       </section>
       </div>
+
+      <template id="local-salesforce-action"><a class="connector-live-link" href="http://localhost:3200/enterprise/" target="_blank" rel="noopener noreferrer">Open live Salesforce configuration <span aria-hidden="true">↗</span></a></template>
 
       <footer class="presentation-footer">
         <button class="chapter-nav" type="button" disabled aria-label="Previous chapter">←</button><span class="chapter-count">01 / 11</span><button id="continue-access" class="chapter-nav" type="button" aria-label="Continue to access mechanisms">→</button><button id="jump-end" class="chapter-nav chapter-jump" type="button" aria-label="Go to end" title="Go to end (End)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l9 6-9 6z M18 6v12"/></svg></button>
