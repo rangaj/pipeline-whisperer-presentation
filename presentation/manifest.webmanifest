@@ -1,0 +1,17 @@
+{
+  "name": "Pipeline Whisperer",
+  "short_name": "Pipeline Whisperer",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#f4efe6",
+  "icons": [
+    {
+      "src": "pipeline-whisperer-icon-v2-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
