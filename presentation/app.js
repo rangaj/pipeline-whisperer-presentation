@@ -132,9 +132,8 @@ function renderConnectorDetail() {
   connectorDetailPanel.innerHTML = `<div class="connector-config-card">
     <div class="connector-config-card__head"><div class="connector-config-identity">${connectorLogo(product)}<div><p class="connector-panel-kicker">Selected connector</p><h3>${product.name}</h3><small>First implementation · local working page</small></div></div><div class="connector-config-card__head-actions"><span class="connector-selected-badge">Selected</span>${localAction}</div></div>
     <div class="connector-config-grid"><div><span>Connection surface</span><strong>Agent Studio</strong></div><div><span>System of record</span><strong>Salesforce CRM</strong></div><div><span>Auth boundary</span><strong>Enterprise session</strong></div><div><span>Write safety</span><strong>Confirm before changes</strong></div></div>
-    <div class="connector-capabilities"><div><span class="connector-capabilities__label">Business capabilities</span><span class="connector-capability">Pipeline intelligence</span><span class="connector-capability">Record updates</span><span class="connector-capability">Activity logging</span></div><div><span class="connector-capabilities__label">Guardrails</span><span class="connector-capability">Permission-aware</span><span class="connector-capability">Validated actions</span><span class="connector-capability">Audit-ready intent</span></div></div>
-    <p class="connector-safeguard">Configuration preview only. Existing identity, permissions, and Salesforce authority remain in force. No public-page connection or OAuth flow is performed.</p>
-    <div class="connector-action-row"><span class="connector-illustrative-note">Other products remain illustrative.</span></div>
+    <p class="connector-capability-summary"><span>Capabilities</span> Pipeline intelligence · Record updates · Activity logging · Permission-aware</p>
+    <p class="connector-safeguard">Illustrative preview · existing permissions stay authoritative. No connection or OAuth flow runs here.</p>
   </div>`;
 }
 
