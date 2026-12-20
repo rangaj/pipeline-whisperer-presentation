@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Whisperer — PageFlip test</title>
+  <link rel="stylesheet" href="./pageflip-test.css">
+</head>
+<body>
+  <main class="reader">
+    <header class="reader__header">
+      <span class="brand-mark" aria-hidden="true">≈</span>
+      <div><strong>Pipeline Whisperer</strong><span>StPageFlip test book</span></div>
+      <span id="page-status" aria-live="polite">01 / 08</span>
+    </header>
+    <section class="reader__stage" aria-label="Page-turn test book">
+      <div id="book" class="book">
+        <article class="page page--cover" data-density="hard"><div class="page__inner"><p class="eyebrow">Physical page test</p><h1>Pipeline<br><em>Whisperer</em></h1><p>Real page-turn engine, ready for the story.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 02</p><h2>One physical page.</h2><p>Each HTML article is a page. StPageFlip pairs them into spreads.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 03</p><h2>Natural curvature.</h2><p>The library handles folding, shadows and the spine.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 04</p><h2>Keyboard ready.</h2><p>Use the arrow keys, spacebar, Home and End.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 05</p><h2>Responsive by design.</h2><p>Desktop uses a spread. Narrow screens use a single page.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 06</p><h2>Content comes next.</h2><p>Once the engine is accepted, the presentation pages move in.</p></div></article>
+        <article class="page"><div class="page__inner"><p class="eyebrow">Page 07</p><h2>Honest and useful.</h2><p>The working demo remains connected and unchanged.</p></div></article>
+        <article class="page page--cover" data-density="hard"><div class="page__inner"><p class="eyebrow">End</p><h2>Flow.</h2><p>Pipeline Whisperer, assembled one page at a time.</p></div></article>
+      </div>
+    </section>
+    <nav class="reader__controls" aria-label="Book controls">
+      <button id="prev" type="button">← Previous</button>
+      <label>Page <select id="page-select" aria-label="Select page"></select></label>
+      <button id="next" type="button">Next →</button>
+    </nav>
+    <p class="reader__note">Test only. This page exists to validate the physical book engine before content integration.</p>
+  </main>
+  <script src="./vendor/page-flip.js"></script>
+  <script src="./pageflip-test.js"></script>
+</body>
+</html>
