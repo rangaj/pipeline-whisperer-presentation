@@ -103,15 +103,29 @@
     probe.style.cssText='position:absolute;left:-20000px;top:0;visibility:hidden;pointer-events:none;width:'+w+'px;height:'+h+'px';
     document.body.append(probe);
     for(const page of pages){
-      page.classList.remove('compact','tight');
+      page.classList.remove('compact','tight');page.querySelector('.page-content')?.style.removeProperty('--content-zoom');
       const clone=page.cloneNode(true);clone.removeAttribute('style');
       clone.style.cssText='width:'+w+'px;height:'+h+'px;position:relative;display:block';
       clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
       clone.querySelectorAll('video').forEach(el=>el.removeAttribute('src'));
       probe.append(clone);
-      const leaf=clone.querySelector('.leaf');
-      if(leaf.scrollHeight>leaf.clientHeight+1){clone.classList.add('compact');page.classList.add('compact')}
-      if(leaf.scrollHeight>leaf.clientHeight+1){clone.classList.add('tight');page.classList.add('tight')}
+      const body=clone.querySelector('.page-body'), content=clone.querySelector('.page-content');
+      if(body&&content){
+        const over=()=>body.scrollHeight>body.clientHeight+2;
+        if(over()){clone.classList.add('compact');page.classList.add('compact')}
+        if(over()){clone.classList.add('tight');page.classList.add('tight')}
+        // Reduce only the content on unusually short pages, never the folio.
+        // If the minimum scale still does not fit, the body remains scrollable.
+        let scale=1;
+        while(over()&&scale>.86){
+          scale=Math.max(.86,scale-.035);content.style.setProperty('--content-zoom',scale);
+          void content.offsetHeight;
+        }
+        if(scale<1)page.querySelector('.page-content').style.setProperty('--content-zoom',scale);
+        const realBody=page.querySelector('.page-body');
+        if(over()){realBody.tabIndex=0;realBody.setAttribute('aria-label',page.dataset.label+' — scrollable content');}
+        else {realBody.removeAttribute('tabindex');realBody.removeAttribute('aria-label');}
+      }
       clone.remove();
     }
     probe.remove();
@@ -119,9 +133,9 @@
   function init(){
     const portrait=innerWidth<700;
     const rect=stage.getBoundingClientRect();
-    const h=Math.max(160,Math.floor(Math.min(rect.height-8,(portrait?rect.width:rect.width/2)*1/.84)));
+    const h=Math.max(120,Math.floor(Math.min(rect.height-12,(portrait?rect.width-12:(rect.width-16)/2)/.84)));
     const w=Math.floor(h*.84);
-    shell.dataset.pageWidth=w;
+    shell.dataset.pageWidth=w;shell.dataset.pageHeight=h;shell.dataset.spreadWidth=portrait?w:w*2;
     shell.style.setProperty('--page-h',h+'px');shell.style.setProperty('--spread-w',(portrait?w:w*2)+'px');
     fitPages(w,h);
     document.fonts?.ready.then(()=>fitPages(w,h));
@@ -132,6 +146,13 @@
   }
   if(!window.St?.PageFlip){status.textContent='Page flip library unavailable';book.style.display='grid';document.body.style.overflow='auto';return;}
   init();
+  // A short window can use native scrolling inside a page without moving its folio.
+  // Leave page-corner gestures alone when the page has no overflow.
+  for(const body of document.querySelectorAll('.page-body')){
+    body.addEventListener('touchstart',e=>{
+      if(body.scrollHeight>body.clientHeight+2)e.stopPropagation();
+    },{passive:true});
+  }
   $('#next').addEventListener('click',next);$('#prev').addEventListener('click',prev);
   $('#first').addEventListener('click',()=>goto(0));$('#last').addEventListener('click',()=>goto(back));
   select.addEventListener('change',()=>goto(Number(select.value)));
@@ -139,12 +160,19 @@
   document.querySelectorAll('.return-story').forEach(b=>b.addEventListener('click',()=>goto(returnIndex)));
   document.addEventListener('keydown',event=>{
     if(document.querySelector('dialog[open]')||event.target.closest('input,select,textarea,button,a,video'))return;
+    if(event.target.closest('.page-body[tabindex="0"]')&&[' ','Home','End','PageUp','PageDown','ArrowUp','ArrowDown'].includes(event.key))return;
     if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();next()}
     else if(event.key==='ArrowLeft'){event.preventDefault();prev()}
     else if(event.key==='Home'){event.preventDefault();goto(0)}
     else if(event.key==='End'){event.preventDefault();goto(back)}
   });
-  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!document.fullscreenElement)location.reload()},350)});
+  addEventListener('resize',()=>{
+    const r=stage.getBoundingClientRect();
+    const scale=Math.min(1,Math.max(.1,(r.height-8)/Number(shell.dataset.pageHeight)),Math.max(.1,(r.width-8)/Number(shell.dataset.spreadWidth)));
+    shell.style.setProperty('--window-scale',scale);
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{if(!document.fullscreenElement)location.reload();},250);
+  });
   document.querySelectorAll('[data-dialog]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.dialog).showModal()));
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
   const calc=()=>{const n=Number($('#value-employees').value),m=Number($('#value-minutes').value),d=Number($('#value-days').value);$('#employees-output').textContent=n;$('#minutes-output').textContent=m;$('#days-output').textContent=d;$('#value-hours').textContent=Math.round(n*m*d/60).toLocaleString('en-US')};
