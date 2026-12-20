@@ -930,3 +930,40 @@ h1 em { font-family: var(--serif); font-size: calc(1em * var(--serif-phrase-scal
   .studio-story h2,
   .enterprise-story h2 { font-size: var(--font-size-scene); }
 }
+
+
+/* UI cleanup pass 1: calmer type hierarchy and contained preview layout. */
+:root {
+  --font-size-hero: 82px;
+  --font-size-scene: 58px;
+  --font-size-lead: 19px;
+  --font-size-hero-mobile: 50px;
+  --font-size-scene-mobile: 40px;
+  --serif-phrase-scale: 0.98;
+  --line-height-hero: .94;
+  --line-height-scene: 1.02;
+  --line-height-lead: 1.45;
+  --tracking-display: -.052em;
+  --tracking-scene: -.045em;
+  --weight-display: 520;
+  --weight-scene: 500;
+}
+
+h1 em { letter-spacing: -.045em; }
+.hero-subheading { max-width: 590px; }
+.hero-actions { gap: 16px; }
+.hero-action { min-height: 58px; padding-inline: 20px; }
+.hero-action--primary { width: 244px; }
+
+.connector-step--expanded { overflow: hidden; }
+.connector-state-head h2 { font-size: clamp(26px, 2.45vw, 38px); line-height: 1.02; }
+.connector-detail-panel { min-height: 0; overflow: auto; }
+.connector-config-card { min-height: 0; overflow: hidden; }
+
+@media (max-width: 760px) {
+  h1 { font-size: var(--font-size-hero-mobile); }
+  h1 em { font-size: 1em; }
+  .hero-subheading { max-width: 100%; font-size: 18px; }
+  .hero-action, .hero-action--primary { width: min(100%, 310px); }
+  .connector-state-head h2 { font-size: 34px; }
+}
