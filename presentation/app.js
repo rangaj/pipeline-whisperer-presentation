@@ -94,10 +94,18 @@ const architectureScene = document.querySelector("#architecture");
 const trustScene = document.querySelector("#trust");
 const liveScene = document.querySelector("#live");
 const continueAccess = document.querySelector("#continue-access");
+const recordedMenu = document.querySelector(".recorded-menu");
 let currentStep = 0;
 let currentCategory = "crm";
 let timer;
 let activeChapter = "opening";
+
+function syncRecordedMenu(scene) {
+  const target = scene?.querySelector(".masthead__right");
+  if (!recordedMenu || !target) return;
+  if (recordedMenu.parentElement !== target) target.prepend(recordedMenu);
+  recordedMenu.open = false;
+}
 
 function renderCategory(key) {
   const data = categories[key];
@@ -265,6 +273,7 @@ function showAccess(updateUrl = true) {
   liveScene.hidden = true;
   openingScene.hidden = true;
   accessScene.hidden = false;
+  syncRecordedMenu(accessScene);
   renderAccess(accessIndex);
   if (updateUrl && window.location.hash !== "#02") history.replaceState(null, "", "#02");
 }
@@ -276,6 +285,7 @@ function showOpening(updateUrl = true) {
   liveScene.hidden = true;
   accessScene.hidden = true;
   openingScene.hidden = false;
+  syncRecordedMenu(openingScene);
   if (updateUrl && window.location.hash !== "#opening") history.replaceState(null, "", "#opening");
 }
 
@@ -286,19 +296,20 @@ accessButtons.forEach((button, index) => button.addEventListener("click", () => 
 accessPrevious.addEventListener("click", accessRetreat);
 accessNext.addEventListener("click", accessAdvance);
 continueAccess.addEventListener("click", () => showAccess());
-function showLive(updateUrl = true) { showTrust(updateUrl); return; }
-function showLiveDisabled(updateUrl = true) {
+function showLive(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; beyondScene.hidden = true; valueScene.hidden = true; architectureScene.hidden = true; trustScene.hidden = true; activeChapter = "live"; openingScene.hidden = true; accessScene.hidden = true; liveScene.hidden = false;
+  syncRecordedMenu(liveScene);
   document.dispatchEvent(new Event("demo-chapter-enter"));
   if (updateUrl && location.hash !== "#03") history.replaceState(null, "", "#03");
 }
 document.querySelector("#back-opening").addEventListener("click", () => showOpening());
-document.querySelector("#continue-access-trust").addEventListener("click", () => showTrust());
-document.querySelector("#back-access").addEventListener("click", () => showAccess());
+document.querySelector("#continue-access-trust").addEventListener("click", () => showLive());
+document.querySelector("#back-live").addEventListener("click", () => showLive());
 function showTrust(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; beyondScene.hidden = true; valueScene.hidden = true; architectureScene.hidden = true; activeChapter = "trust"; openingScene.hidden = true; accessScene.hidden = true; liveScene.hidden = true; trustScene.hidden = false;
+  syncRecordedMenu(trustScene);
   if (updateUrl && location.hash !== "#04") history.replaceState(null, "", "#04");
 }
 document.querySelector("#continue-trust").addEventListener("click", () => showTrust());
@@ -309,6 +320,7 @@ document.querySelector("#trust-close").addEventListener("click", () => trustDial
 function showArchitecture(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; beyondScene.hidden = true; valueScene.hidden = true; activeChapter = "architecture"; openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = true; architectureScene.hidden = false;
+  syncRecordedMenu(architectureScene);
   if (updateUrl) history.replaceState(null,"","#05");
 }
 document.querySelector("#continue-architecture").addEventListener("click",()=>showArchitecture());
@@ -319,6 +331,7 @@ document.querySelector("#architecture-close").addEventListener("click",()=>archi
 function showValue(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; beyondScene.hidden = true; activeChapter = "value"; openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = true; valueScene.hidden = false;
+  syncRecordedMenu(valueScene);
   if (updateUrl) history.replaceState(null,"","#06");
 }
 document.querySelector("#continue-value").addEventListener("click",()=>showValue());
@@ -335,6 +348,7 @@ updateImpact();
 function showBeyond(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; fdeScene.hidden = true; activeChapter = "beyond"; openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = valueScene.hidden = true; beyondScene.hidden = false;
+  syncRecordedMenu(beyondScene);
   if (updateUrl) history.replaceState(null,"","#07");
 }
 document.querySelector("#continue-beyond").addEventListener("click",()=>showBeyond());
@@ -342,6 +356,7 @@ document.querySelector("#back-value").addEventListener("click",()=>showValue());
 function showFde(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; studioScene.hidden = true; activeChapter = "fde"; openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = valueScene.hidden = beyondScene.hidden = true; fdeScene.hidden = false;
+  syncRecordedMenu(fdeScene);
   if (updateUrl) history.replaceState(null,"","#08");
 }
 document.querySelector("#continue-fde").addEventListener("click",()=>showFde());
@@ -349,6 +364,7 @@ document.querySelector("#back-beyond").addEventListener("click",()=>showBeyond()
 function showStudio(updateUrl = true) {
   closingScene.hidden = true;
   stopPlayback(); stopEnterpriseRotation(); enterpriseScene.hidden = true; activeChapter = "studio"; openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = valueScene.hidden = beyondScene.hidden = fdeScene.hidden = true; studioScene.hidden = false;
+  syncRecordedMenu(studioScene);
   if (updateUrl) history.replaceState(null,"","#09");
 }
 document.querySelector("#continue-studio").addEventListener("click",()=>showStudio());
@@ -399,6 +415,7 @@ function showEnterprise(updateUrl = true) {
   stopPlayback(); activeChapter = "enterprise";
   openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = valueScene.hidden = beyondScene.hidden = fdeScene.hidden = studioScene.hidden = true;
   enterpriseScene.hidden = false;
+  syncRecordedMenu(enterpriseScene);
   startEnterpriseRotation();
   if (updateUrl) history.replaceState(null,"","#10");
 }
@@ -427,6 +444,7 @@ function showClosing(updateUrl = true) {
   stopPlayback(); stopEnterpriseRotation(); activeChapter = "closing";
   openingScene.hidden = accessScene.hidden = liveScene.hidden = trustScene.hidden = architectureScene.hidden = valueScene.hidden = beyondScene.hidden = fdeScene.hidden = studioScene.hidden = enterpriseScene.hidden = true;
   closingScene.hidden = false;
+  syncRecordedMenu(closingScene);
   replayClosing();
   if (updateUrl) history.replaceState(null,"","#11");
 }
@@ -449,7 +467,7 @@ function syncChapter() {
   if (location.hash === "#06") { showValue(false); return; }
   if (location.hash === "#05") { showArchitecture(false); return; }
   if (location.hash === "#04") { showTrust(false); return; }
-  if (location.hash === "#03") { showTrust(false); return; }
+  if (location.hash === "#03") { showLive(false); return; }
   if (window.location.hash === "#02") showAccess(false);
   else showOpening(false);
 }
