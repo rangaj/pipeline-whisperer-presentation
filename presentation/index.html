@@ -520,17 +520,6 @@
       <p class="trust-note">Management identity is unverified. ChatGPT logout-driven termination and session expiry remain open. No production readiness or certification claim.</p>
     </dialog>
     <dialog id="demo-stop-dialog" class="trust-dialog" aria-labelledby="demo-stop-title"><h2 id="demo-stop-title">Shut down demo environment?</h2><p>Demo services and active voice conversations will stop. The presentation remains available.</p><form method="dialog" class="demo-confirm-actions"><button value="cancel" autofocus>Cancel</button><button value="stop">Shut down</button></form></dialog>
-    <button id="operations-menu-trigger" class="operations-trigger" type="button" aria-haspopup="dialog" aria-controls="operations-dialog"><span class="operations-trigger__dot" aria-hidden="true"></span><span>Operations</span></button>
-    <dialog id="operations-dialog" class="operations-dialog" aria-labelledby="operations-title">
-      <div class="trust-dialog-head"><h2 id="operations-title">Pipeline Whisperer operations</h2><button id="operations-close" type="button" aria-label="Close operations menu">×</button></div>
-      <p class="operations-lede">The presentation remains the single entry point for demonstrations, implementation and recovery.</p>
-      <section class="operations-group"><h3>Presentation</h3><div class="operations-actions"><button type="button" data-op="presentation">Return to presentation</button><span id="ops-current-chapter" class="operations-status">Opening</span></div></section>
-      <section class="operations-group"><h3>Desktop demo</h3><p id="ops-desktop-status" class="operations-status" role="status" aria-live="polite">Checking readiness…</p><div class="operations-actions"><button type="button" data-op="desktop-open">Open demo controls</button><button type="button" data-op="desktop-start">Start</button><button type="button" data-op="desktop-stop">Stop</button></div></section>
-      <section class="operations-group"><h3>Mobile demo</h3><p id="ops-mobile-status" class="operations-status" role="status" aria-live="polite">Checking hotspot…</p><p class="operations-url"><span>Mobile URL</span><a id="ops-mobile-url" href="https://172.20.10.3:3443/web/" target="_blank" rel="noopener">https://172.20.10.3:3443/web/</a></p><div class="operations-actions"><button type="button" data-op="mobile-hotspot">Validate hotspot</button><button type="button" data-op="mobile-start">Start</button><button type="button" data-op="mobile-stop">Stop</button></div></section>
-      <section class="operations-group"><h3>Hack Day implementation</h3><p class="operations-note">Use the existing Starting Point conversation and canonical Platform workspace.</p><div class="operations-actions"><button type="button" data-op="open-chatgpt">Open ChatGPT Starting Point</button><button type="button" data-op="open-codex">Open Platform in Codex</button></div></section>
-      <section class="operations-group"><h3>Maintenance &amp; recovery</h3><div class="operations-actions"><button type="button" data-op="open-demohq">Open Demo HQ</button><button type="button" data-op="open-maintenance">Open diagnostics</button><button type="button" data-op="open-recovery">Open recovery</button></div></section>
-      <p id="ops-error" class="operations-error" role="alert" hidden></p>
-    </dialog>
     <script src="view-state.js"></script>
     <script>
       const demoLinks = [...document.querySelectorAll('[data-view-link]')];
@@ -548,6 +537,5 @@
     </script>
     <script src="demo-orchestration.js"></script>
     <script src="app.js"></script>
-    <script src="operations.js"></script>
   </body>
 </html>
