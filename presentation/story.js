@@ -30,6 +30,8 @@
   if (Number.isInteger(saved) && saved > 0 && saved < pages.length) pageFlip.turnToPage(saved);
   document.querySelector('#next').addEventListener('click', () => pageFlip.flipNext('bottom'));
   document.querySelector('#prev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+  document.querySelector('#first').addEventListener('click', () => pageFlip.turnToPage(0));
+  document.querySelector('#last').addEventListener('click', () => pageFlip.turnToPage(pages.length - 1));
   select.addEventListener('change', () => pageFlip.turnToPage(Number(select.value)));
   addEventListener('keydown', (event) => {
     if (['SELECT', 'INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
